@@ -139,7 +139,7 @@ Danh sách mọi video đã tải / ghi / xử lý: thời gian, nền tảng, k
 - **Nhóm theo:** *Không nhóm · Ngày* (mặc định – *Hôm nay*, *Hôm qua*, rồi từng ngày) *· Kênh · Nhóm kênh* (ô *Nhóm* của kênh
   theo dõi) *· Nền tảng · Loại* (Video / Livestream / Kênh – playlist / Xử lý video). Mỗi nhóm có dòng tiêu đề kèm số video;
   bấm dòng tiêu đề để chọn cả nhóm.
-- **Mở file · Mở thư mục · Mở link đã đăng** (YouTube hoặc nền tảng khác; cũng có ở menu chuột phải) · **Làm mới** · **Xóa lịch sử** (chỉ xóa danh sách, không xóa file).
+- **Mở file · Mở thư mục · Mở link đã đăng** (YouTube hoặc nền tảng khác; đăng nhiều nơi → hiện danh sách chọn từng link + *Sao chép tất cả link*; cũng có ở menu chuột phải) · **Làm mới** · **Xóa lịch sử** (chỉ xóa danh sách, không xóa file).
 - **Tải lên / đăng:** chọn một hay nhiều video (file còn trên máy) → chọn **quy tắc** có nơi đăng (YouTube và / hoặc Vimeo,
   Dailymotion, PeerTube, Telegram – mục 13) → mỗi video thành một việc *Tải lên / đăng* ở Hàng đợi. Tiêu đề, mô tả, thẻ, chế độ
   hiển thị, playlist và tài khoản lấy theo quy tắc. Ô *Xóa file trên máy sau khi tải lên thành công* tự tick nếu quy tắc có bật –
@@ -217,7 +217,7 @@ Thẻ **Quy tắc** – mỗi quy tắc là một cách lưu / xử lý; gán ch
 | **Lưu trữ & đặt tên** | Tên quy tắc · **Thư mục con** · **Tên file** · Đổi sang MP4 (không nén lại) |
 | **Livestream** | Bỏ bản ghi ngắn hơn (giây) · Nối lại nếu live ngắt dưới (phút) · Chia thành từng phần (phút) |
 | **Xử lý thêm sau khi tải** | Mẫu / chuỗi xử lý (xem [mục 9](#9-xử-lý-video)) · Giữ cả file gốc |
-| **Tải lên YouTube** | Tự tải lên · Tài khoản · Tiêu đề · Mô tả · Thẻ · Chế độ hiển thị · Playlist ID · Xóa file trên máy sau khi tải lên |
+| **Tải lên YouTube** | Tự tải lên · Tài khoản · Tiêu đề · Mô tả · Thẻ · Chế độ hiển thị · Lên lịch công khai · Playlist ID · Xóa file trên máy sau khi tải lên |
 
 **Biến trong thư mục / tên file / tiêu đề** (bấm nút chèn biến, dòng *Ví dụ:* cập nhật ngay khi gõ):
 
@@ -353,11 +353,14 @@ Mỗi người tự tạo **khóa Google riêng** (miễn phí, làm một lần
 2. tVideoAuto: *Cài đặt › Tải lên & đăng › Hướng dẫn › Nhập file JSON* → **Kết nối tài khoản** (làm cho từng kênh YouTube).
 3. Tạo quy tắc có *Tự tải lên YouTube* + chọn tài khoản, tiêu đề (dùng biến), mô tả, thẻ, chế độ hiển thị
    (Riêng tư / Không công khai / Công khai), Playlist ID → gán quy tắc cho kênh theo dõi hoặc chọn khi tải tay.
+4. *Lên lịch công khai* (tùy chọn): **Công khai sau … giờ** (VD 3) hoặc **Công khai vào lúc …** (giờ máy, VD 20:00 – còn dưới 15 phút
+   thì sang hôm sau). Video lên ở *Riêng tư*, đến giờ YouTube tự chuyển *Công khai* – trong lúc chờ bạn vẫn sửa tiêu đề, ảnh bìa ở
+   YouTube Studio (YouTube không cho app tạo *bản nháp* – Riêng tư / lên lịch là cách gần nhất). Chỉ áp dụng cho YouTube.
 
-**Giới hạn của Google:** dự án chưa được YouTube duyệt (audit) chỉ đăng được video **Riêng tư**; hạn mức tải lên tính chung cho
+**Giới hạn của Google:** dự án chưa được YouTube duyệt (audit) chỉ đăng được video **Riêng tư** (lên lịch công khai cũng không có tác dụng); hạn mức tải lên tính chung cho
 mọi kênh của một dự án.
 
-### Đăng lên nền tảng khác (Vimeo, Dailymotion, PeerTube, Telegram)
+### Đăng lên nền tảng khác (Vimeo, Dailymotion, PeerTube, Telegram, Facebook, Drive…)
 
 *Cài đặt › Tải lên & đăng › Thêm tài khoản* → chọn nền tảng → điền thông tin → **KẾT NỐI** (app kiểm tra ngay):
 
@@ -367,10 +370,50 @@ mọi kênh của một dự án.
 | **Dailymotion** (thử nghiệm) | Dailymotion Studio › *Organization settings › API keys* › tạo **Private API key**, bật hết quyền *Manage videos* → dán khóa + bí mật, ID kênh, chọn danh mục. Dailymotion đang chuyển sang API mới – đăng lỗi hãy báo tinsoftware. |
 | **PeerTube** | Địa chỉ máy chủ (VD `https://peertube.example.org`) + tên đăng nhập + mật khẩu – mật khẩu chỉ dùng một lần, app không lưu. |
 | **Kênh / nhóm Telegram** | Thêm bot (ở *Cài đặt › Telegram* hoặc bot riêng) vào kênh làm **quản trị viên có quyền đăng bài** → điền `@tenkenh` hoặc ID `-100…`. Telegram chỉ cho bot gửi file **tối đa 50 MB**. |
+| **Facebook Page** | Meta app của riêng bạn – xem [Facebook Page](#facebook-page-video--reels) bên dưới. |
+| **Google Drive · OneDrive · Dropbox** | Thư mục lưu → **KẾT NỐI** → trình duyệt mở trang đăng nhập → **Cho phép** → quay lại app. Xem [Lưu lên ổ mạng](#lưu-lên-google-drive-onedrive-dropbox-ftp--sftp-rclone). |
+| **FTP · SFTP** | Máy chủ (`máy:cổng`), tên đăng nhập, mật khẩu, thư mục lưu – VD ổ NAS trong nhà. |
 
 Rồi *Quy tắc › Sửa › Đăng lên nền tảng khác* → tích các tài khoản. Dùng chung tiêu đề, mô tả, thẻ, chế độ hiển thị với YouTube
 (không cần bật YouTube). Có *Xóa file sau khi tải lên* thì chỉ xóa khi đăng xong **ở mọi nơi**. Đăng lỗi ở một nơi → bấm *Tải lại*
 ở Hàng đợi: chỉ đăng lại nơi còn lỗi, không đăng trùng nơi đã xong. Mã bí mật lưu mã hóa trên máy.
+
+### Facebook Page (video & Reels)
+
+Facebook không cho app bên ngoài đăng nếu chưa qua duyệt, nên mỗi người dùng **Meta app của riêng mình** ở chế độ phát triển
+(Development) – không cần duyệt khi chính bạn là quản trị app và quản trị Page:
+
+1. **developers.facebook.com** › *My Apps* › **Create App** → chọn trường hợp sử dụng quản lý Page (*Manage everything on your
+   Page*) → đặt tên app → tạo. Giữ app ở chế độ **Development**.
+2. *App settings › Basic*: chép **App ID** và **App Secret**.
+3. **Graph API Explorer** (developers.facebook.com/tools/explorer) › chọn app vừa tạo › *User or Page* = **Get User Access Token** →
+   tích quyền **pages_show_list**, **pages_read_engagement**, **pages_manage_posts** → *Generate Access Token* → đăng nhập, chọn
+   Page cho phép → chép mã.
+4. tVideoAuto: *Cài đặt › Tải lên & đăng › Thêm tài khoản › Facebook Page* → dán **App ID**, **App Secret**, **mã truy cập**;
+   ô *Page* điền tên hoặc ID Page (để trống nếu chỉ quản lý 1 Page) → **KẾT NỐI**.
+
+App đổi mã ngắn hạn (1–2 giờ) sang mã dài hạn rồi lấy **mã Page không hết hạn**; chỉ lưu mã Page (mã hóa trên máy), **không
+lưu App Secret**. Đổi mật khẩu Facebook hoặc gỡ quyền app → mã mất hiệu lực, kết nối lại.
+
+- **Đăng dạng:** *Tự động* (video dọc 9:16 dài 3–90 giây → **Reels**, còn lại → **Video**) · *Video* · *Reels*. Facebook giới hạn
+  **30 Reels** đăng qua API mỗi 24 giờ.
+- Chế độ *Riêng tư / Không công khai* trong quy tắc → video được tải lên Page nhưng **chưa đăng** (bản nháp) – vào Meta Business
+  Suite để đăng sau. *Công khai* → đăng ngay.
+- Tiêu đề, mô tả lấy từ quy tắc; Reels dùng tiêu đề + mô tả làm chú thích.
+
+### Lưu lên Google Drive, OneDrive, Dropbox, FTP / SFTP (rclone)
+
+Chép video vừa tải vào ổ mạng / NAS – dùng **rclone** (mã nguồn mở), app tự tải về thư mục `tools` khi thêm tài khoản đầu tiên.
+
+- **Google Drive / OneDrive / Dropbox:** điền *Thư mục lưu* (VD `tVideoAuto/2026`, tự tạo) → **KẾT NỐI** → trình duyệt mở trang
+  đăng nhập → **Cho phép** → quay lại app (cửa sổ chờ có nút *Hủy*). Google Drive chỉ cấp quyền **với file do app tạo**
+  (`drive.file`) – app không đọc được file khác của bạn. OneDrive chọn ổ OneDrive mặc định của tài khoản.
+- **FTP / SFTP:** máy chủ (`192.168.1.10:21`), tên đăng nhập, mật khẩu, thư mục lưu – mật khẩu được che theo cách của rclone và
+  lưu mã hóa.
+- **Tạo link chia sẻ** (Drive / OneDrive / Dropbox): bật → sau khi chép app tạo link *ai có link đều xem được* và ghi vào Lịch sử.
+  Tắt → Lịch sử ghi chỗ lưu (VD `Google Drive: tVideoAuto/2026/clip.mp4`), file chỉ bạn xem.
+- Khóa đăng nhập của rclone lưu **mã hóa trong tài khoản** (không dùng file `rclone.conf` chung); rclone tự làm mới khi hết hạn.
+- Proxy: rclone dùng proxy của hệ thống (biến `HTTPS_PROXY`).
 
 ## 14. Cài đặt
 
@@ -382,7 +425,7 @@ Cột trái chọn nhóm cài đặt, mỗi nhóm một trang riêng (dài thì 
 | **Tải xuống** | Thư mục lưu video · **Giữ trống tối thiểu (MB)** – ổ còn dưới mức này thì không bắt đầu việc mới, dừng an toàn việc đang chạy (mặc định 2048, 0 = tắt) · Tùy chọn tải · Video tải xong tự chuyển sang Lịch sử · Số video tải cùng lúc · Tối đa tải cùng lúc trên một nền tảng · Giãn cách giữa các lần hỏi cùng nền tảng · Ưu tiên H.264 + AAC · Giới hạn tốc độ · Proxy · Gợi ý tải từ bảng tạm ([mục 12](#12-gợi-ý-tải-từ-bảng-tạm)) |
 | **Theo dõi kênh & live** | Bật theo dõi kênh khi mở app · Lịch theo dõi kênh · Lập lịch tải video mới · Số livestream ghi cùng lúc · Chờ ngẫu nhiên trước khi ghi live |
 | **Đăng nhập & cookies** | Xem [mục 10](#10-video-cần-đăng-nhập-facebook-instagram-riêng-tư) |
-| **Tải lên & đăng** | YouTube và Vimeo / Dailymotion / PeerTube / Telegram – xem [mục 13](#13-tải-lên-youtube--nền-tảng-khác) |
+| **Tải lên & đăng** | YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page, Google Drive / OneDrive / Dropbox / FTP / SFTP – xem [mục 13](#13-tải-lên-youtube--nền-tảng-khác) |
 | **Telegram** | Gửi link từ điện thoại – xem [mục 11](#11-gửi-link-từ-điện-thoại-qua-telegram) |
 | **Công cụ & cập nhật** | yt-dlp, ffmpeg: **Cài / cài lại** · **Cập nhật yt-dlp** · Tự kiểm tra bản mới khi mở app · **Kiểm tra cập nhật** · **Dọn dẹp bản cũ** (bản cập nhật cũ & file tạm) |
 
