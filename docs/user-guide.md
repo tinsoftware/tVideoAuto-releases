@@ -147,7 +147,7 @@ Every video downloaded / recorded / processed: time, platform, channel, size, lo
 - **Group by:** *None · Day* (default – *Today*, *Yesterday*, then each date) *· Channel · Channel group* (the watched channel's
   *Group*) *· Platform · Type* (Video / Livestream / Channel – playlist / Video tools). Each group has a header line with the number
   of videos; click it to select the whole group.
-- **Open file · Open folder · Open published link** (YouTube or another platform; also in the right-click menu) · **Refresh** · **Clear history**
+- **Open file · Open folder · Open published link** (YouTube or another platform; posted to several places → a list to pick each link + *Copy all links*; also in the right-click menu) · **Refresh** · **Clear history**
   (clears the list only, files stay).
 - **Upload / publish:** select one or more videos (file still on disk) → pick a **rule** with destinations (YouTube and / or Vimeo,
   Dailymotion, PeerTube, Telegram – section 13) → each video becomes an *Upload / publish* job in the Queue. Title, description,
@@ -229,7 +229,7 @@ DOWNLOAD.
 | **Storage & naming** | Rule name · **Subfolder** · **File name** · Convert to MP4 (no re-encoding) |
 | **Livestream** | Discard recordings shorter than (seconds) · Merge if the live drops for less than (minutes) · Split into parts of (minutes) |
 | **Extra processing after download** | Preset / processing chain (see [section 9](#9-video-tools)) · Keep the original file too |
-| **Upload to YouTube** | Automatically upload · Account · Title · Description · Tags · Visibility · Playlist ID · Delete the local file after upload |
+| **Upload to YouTube** | Automatically upload · Account · Title · Description · Tags · Visibility · Schedule publishing · Playlist ID · Delete the local file after upload |
 
 **Variables in folder / file name / title** (use the insert-variable buttons; the *Example:* line updates as you type):
 
@@ -370,11 +370,15 @@ guide inside the app: *Settings › Upload & publish › Guide*.
 2. tVideoAuto: *Settings › Upload & publish › Guide › Import JSON file* → **Connect account** (once per YouTube channel).
 3. Create a rule with *Automatically upload to YouTube* + the account, title (variables allowed), description, tags, visibility
    (Private / Unlisted / Public), Playlist ID → assign the rule to watched channels or pick it when downloading by hand.
+4. *Schedule publishing* (optional): **Public after … hours** (e.g. 3) or **Public at …** (this computer's time, e.g. 20:00 – less
+   than 15 minutes away moves to the next day). The video goes up as *Private* and YouTube makes it *Public* at that time – meanwhile
+   you can still edit the title and thumbnail in YouTube Studio (YouTube does not let apps create *drafts* – Private / scheduled is
+   the closest). YouTube only.
 
-**Google's limits:** a project not yet audited by YouTube can only upload **Private** videos; the upload quota is shared by all
+**Google's limits:** a project not yet audited by YouTube can only upload **Private** videos (scheduled publishing has no effect either); the upload quota is shared by all
 channels of one project.
 
-### Publish to other platforms (Vimeo, Dailymotion, PeerTube, Telegram)
+### Publish to other platforms (Vimeo, Dailymotion, PeerTube, Telegram, Facebook, Drive…)
 
 *Settings › Upload & publish › Add account* → pick the platform → fill in → **CONNECT** (the app checks right away):
 
@@ -384,11 +388,54 @@ channels of one project.
 | **Dailymotion** (experimental) | Dailymotion Studio › *Organization settings › API keys* › create a **Private API key** with all *Manage videos* permissions → paste key + secret, channel ID, pick a category. Dailymotion is moving to a new API – report failures to tinsoftware. |
 | **PeerTube** | Server address (e.g. `https://peertube.example.org`) + username + password – the password is used once and not stored. |
 | **Telegram channel / group** | Add the bot (from *Settings › Telegram* or your own) to the channel as an **admin allowed to post** → enter `@channelname` or the `-100…` ID. Telegram bots can only send files **up to 50 MB**. |
+| **Facebook Page** | Your own Meta app – see [Facebook Page](#facebook-page-videos--reels) below. |
+| **Google Drive · OneDrive · Dropbox** | Save folder → **CONNECT** → the browser opens the sign-in page → **Allow** → back to the app. See [Saving to cloud drives](#saving-to-google-drive-onedrive-dropbox-ftp--sftp-rclone). |
+| **FTP · SFTP** | Server (`host:port`), username, password, save folder – e.g. a NAS at home. |
 
 Then *Rules › Edit › Publish to other platforms* → tick the accounts. They share the title, description, tags and visibility with
 YouTube (YouTube doesn't need to be on). With *Delete the local file after upload*, the file is deleted only after publishing
 succeeded **everywhere**. If one destination fails → *Retry* in the Queue publishes only where it failed, no duplicates. Secrets are
 stored encrypted on this computer.
+
+### Facebook Page (videos & Reels)
+
+Facebook doesn't let outside apps publish without review, so each user uses **their own Meta app** in Development mode – no
+review is needed when you are both the app admin and the Page admin:
+
+1. **developers.facebook.com** › *My Apps* › **Create App** → pick the Page management use case (*Manage everything on your
+   Page*) → name the app → create. Keep the app in **Development** mode.
+2. *App settings › Basic*: copy the **App ID** and **App Secret**.
+3. **Graph API Explorer** (developers.facebook.com/tools/explorer) › pick your app › *User or Page* = **Get User Access Token** →
+   tick **pages_show_list**, **pages_read_engagement**, **pages_manage_posts** → *Generate Access Token* → sign in, allow the
+   Page → copy the token.
+4. tVideoAuto: *Settings › Upload & publish › Add account › Facebook Page* → paste the **App ID**, **App Secret**, **access
+   token**; in *Page* enter the Page name or ID (leave empty if you manage only one Page) → **CONNECT**.
+
+The app exchanges the short-lived token (1–2 hours) for a long-lived one and gets a **Page token that doesn't expire**; only the
+Page token is stored (encrypted on this computer), **the App Secret is not stored**. Changing your Facebook password or removing
+the app's permission invalidates it – connect again.
+
+- **Publish as:** *Automatic* (vertical 9:16 videos of 3–90 seconds → **Reels**, everything else → **Video**) · *Video* · *Reels*.
+  Facebook allows **30 Reels** published through the API per 24 hours.
+- *Private / Unlisted* in the rule → the video is uploaded to the Page but **not published** (draft) – publish it later in Meta
+  Business Suite. *Public* → published right away.
+- Title and description come from the rule; Reels use title + description as the caption.
+
+### Saving to Google Drive, OneDrive, Dropbox, FTP / SFTP (rclone)
+
+Copies downloaded videos to a cloud drive / NAS using **rclone** (open source); the app downloads it into the `tools` folder when
+you add the first account.
+
+- **Google Drive / OneDrive / Dropbox:** enter a *Save folder* (e.g. `tVideoAuto/2026`, created automatically) → **CONNECT** → the
+  browser opens the sign-in page → **Allow** → back to the app (the waiting window has a *Cancel* button). Google Drive only grants
+  access **to files the app creates** (`drive.file`) – the app can't read your other files. OneDrive uses the account's default drive.
+- **FTP / SFTP:** server (`192.168.1.10:21`), username, password, save folder – the password is obscured the rclone way and stored
+  encrypted.
+- **Create a share link** (Drive / OneDrive / Dropbox): on → after copying, the app creates an *anyone with the link can view* link
+  and saves it to History. Off → History shows where the file was saved (e.g. `Google Drive: tVideoAuto/2026/clip.mp4`), visible
+  only to you.
+- rclone's sign-in keys are stored **encrypted in the account** (not in a shared `rclone.conf`); rclone refreshes them when they expire.
+- Proxy: rclone uses the system proxy (`HTTPS_PROXY` variable).
 
 ## 14. Settings
 
@@ -400,7 +447,7 @@ The left column picks a settings group; each group has its own page (long pages 
 | **Download** | Save folder · **Keep at least free (MB)** – below this, no new job starts and running jobs stop safely (default 2048, 0 = off) · Download options · Move finished videos to the History tab · Videos downloaded at once · Max simultaneous downloads per platform · Delay between requests to the same platform · Prefer H.264 + AAC · Speed limit · Proxy · Clipboard download suggestions ([section 12](#12-clipboard-download-suggestions)) |
 | **Channel watch & live** | Start channel watching when the app opens · Channel watch schedule · Schedule new-video downloads · Livestreams recorded at once · Random wait before recording a live |
 | **Sign-in & cookies** | See [section 10](#10-videos-that-need-sign-in-facebook-instagram-private) |
-| **Upload & publish** | YouTube and Vimeo / Dailymotion / PeerTube / Telegram – see [section 13](#13-uploading-to-youtube--other-platforms) |
+| **Upload & publish** | YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page, Google Drive / OneDrive / Dropbox / FTP / SFTP – see [section 13](#13-uploading-to-youtube--other-platforms) |
 | **Telegram** | Sending links from your phone – see [section 11](#11-sending-links-from-your-phone-via-telegram) |
 | **Tools & updates** | yt-dlp, ffmpeg: **Install / reinstall** · **Update yt-dlp** · Check for updates on startup · **Check for updates** · **Clean up old versions** (old update files & temp files) |
 
