@@ -145,6 +145,11 @@ Every video downloaded / recorded / processed: time, platform, channel, size, lo
 
 - **View:** *Cards (thumbnails)* – the default, one card per video with thumbnail, title, channel, size, duration, location and
   action buttons – or *Table* (compact columns).
+- **Colour by kind** (colour legend right above the list): ● Downloaded *green* ·
+  ● Live recorded *purple* · ● Processed *teal* ·
+  ● On YouTube *red* · ● Posted elsewhere *blue* ·
+  ● Waiting to re-upload *yellow* (YouTube quota used up – with the automatic re-upload time) · ● Error *orange*.
+  Cards: a coloured bar on the left + the status text; table: the *Status* column (on Windows the whole row takes that colour).
 - **Group by:** *None · Day* (default – *Today*, *Yesterday*, then each date) *· Channel · Channel group* (the watched channel's
   *Group*) *· Platform · Type* (Video / Livestream / Channel – playlist / Video tools). Each group has a header line with the number
   of videos; click it to select the whole group.
@@ -458,7 +463,13 @@ status (*Ready* / *Channel upload limit reached today* / *Project quota used up*
 - *Max per day (estimate)*: 6 by default (10,000 units ÷ ~1,600 per video) – raise it if Google grants more quota. Nearly reaching / passing
   it → a warning notification on the computer.
 - When Google **actually** reports the quota is used up (*quotaExceeded* – the whole project; *uploadLimitExceeded* – that channel only),
-  every computer using the key **stops trying to upload** until the reset; videos stay on the computer – upload them again from *History* afterwards.
+  every computer using the key **stops trying to upload** until the reset.
+- **When the quota runs out the video is kept, never deleted** until it has been uploaded to every destination of the rule (even with
+  *Delete after upload* on). The app tells you clearly: a ⏸ tray balloon (shown even when notifications are off), Telegram, the error line
+  in the queue / *History* – with the **file path** and the time it will be uploaded again.
+- **Automatic retry:** about 10 minutes after the reset the app queues the video again – only the missing destinations (ones already
+  published are not repeated). The schedule is stored in *History*, so it survives restarting the app and also works with `--watch`.
+  To do it right away, upload again from *History*.
 
 ### Publish to other platforms (Vimeo, Dailymotion, PeerTube, Telegram, Facebook, Drive…)
 
