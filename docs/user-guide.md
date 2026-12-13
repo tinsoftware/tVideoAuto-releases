@@ -445,9 +445,23 @@ guide inside the app: *Settings › Upload & publish › Guide*.
 **Google's limits:** a project not yet audited by YouTube can only upload **Private** videos (scheduled publishing has no effect either); the upload quota is shared by all
 channels of one project.
 
+**Account table & today's quota** (*Settings › Upload & publish*): one row per connected channel – videos uploaded today, last upload,
+status (*Ready* / *Channel upload limit reached today* / *Project quota used up*). Select a channel → **Reconnect** (sign-in expired),
+**YouTube Studio** (or double-click – review, edit, delete videos on YouTube), **Remove**.
+- The quota is per **Google project** (Client ID + Secret) and resets at **midnight Pacific Time**. Google does not let apps read the
+  remaining quota, so tVideoAuto **counts by itself**: the line above the table reads *Today: 4 / ~6 videos · ~2 left · resets at …*.
+- **Several computers sharing one key:** turn on *Count across all computers using this Google key* (on by default) – each upload is
+  reported to tvideoauto.tinsoftware.net under a **hash** of the key (the key itself is not sent), with the channel and computer name; the
+  table shows the total of all computers and *By computer*. Without a connection it counts on this computer.
+- *Max per day (estimate)*: 6 by default (10,000 units ÷ ~1,600 per video) – raise it if Google grants more quota. Nearly reaching / passing
+  it → a warning notification on the computer.
+- When Google **actually** reports the quota is used up (*quotaExceeded* – the whole project; *uploadLimitExceeded* – that channel only),
+  every computer using the key **stops trying to upload** until the reset; videos stay on the computer – upload them again from *History* afterwards.
+
 ### Publish to other platforms (Vimeo, Dailymotion, PeerTube, Telegram, Facebook, Drive…)
 
-*Settings › Upload & publish › Add account* → pick the platform → fill in → **CONNECT** (the app checks right away):
+*Settings › Upload & publish › Add account* → pick the platform → fill in → **CONNECT** (the app checks right away). The table below lists
+the added accounts: select a row → **Edit** (or double-click – passwords / one-time codes must be entered again; rules using it keep working) or **Remove**:
 
 | Platform | What you need |
 |---|---|
@@ -516,6 +530,7 @@ The left column picks a settings group; each group has its own page (long pages 
 | **Sign-in & cookies** | See [section 11](#11-videos-that-need-sign-in-facebook-instagram-private) |
 | **Upload & publish** | YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page, Google Drive / OneDrive / Dropbox / FTP / SFTP – see [section 14](#14-uploading-to-youtube--other-platforms) |
 | **Telegram** | Sending links from your phone – see [section 12](#12-sending-links-from-your-phone-via-telegram) |
+| **AI assistant (MCP)** | PRO – let Claude, VS Code Copilot, Cursor… control tVideoAuto: allow connections · allow actions · allow uploads / posts · config snippets (Copy buttons) · remote MCP – see [section 18](#18-command-line-servers), *AI assistants* |
 | **Tools & updates** | yt-dlp, ffmpeg: **Install / reinstall** · **Update yt-dlp** · Check for updates on startup · **Check for updates** · **Clean up old versions** (old update files & temp files) |
 
 **Being polite to platforms:** the app limits parallel downloads per platform, spaces out requests and starts jobs a few seconds
@@ -527,6 +542,8 @@ and retries. Keep the defaults to avoid being blocked.
 - The app checks for a new version on startup (at most once a day). When one is available the top bar shows an
   **Update … available** button; click it and the app downloads it, verifies it (SHA-256), replaces its files and **restarts**.
   Or click **About** (ⓘ) › **Check for updates**, or *Settings › Tools & updates › Check for updates*.
+- The **new version** box shows **What's new** – the list of changes in that version (also on the release page) – then choose **Update now**
+  (or **Open download page** when this computer can't update itself) or **Later**; tick **Skip this version** to stop reminders for it.
 - Running downloads stop during the update – update when the app is idle.
 - **Clean up old versions** deletes old versions and temp files from previous updates (the app also cleans up on start).
 - **yt-dlp** (the downloader) should be updated often – platforms change frequently. The app updates it automatically as set in
@@ -535,7 +552,7 @@ and retries. Keep the defaults to avoid being blocked.
 ### Activate Pro
 
 - On first run the app starts a **30-day Pro trial**; when it ends, **PRO** features are locked and the free part (downloads, live
-  recording, watched channels, rules, video tools, Library, uploads…) keeps working. Current PRO feature: 2 or more random variables.
+  recording, watched channels, rules, video tools, Library, uploads…) keeps working. Current PRO features: 2 or more random variables · AI assistant (MCP).
 - Open **About** (ⓘ) › **Activate Pro** – the screen shows the status (*Pro trial: N days left* / *Pro – user name*), the **machine
   ID** (*Copy machine ID* button) and a key box:
   - **Short key** `TVA-XXXX-XXXX-XXXX-XXXX` → **Activate** (online, the server counts the computers using the key).
@@ -575,6 +592,42 @@ tVideoAuto-cli --profiles | --presets | --startup on|off|status | --install-tool
 ```
 
 `--dry-run` only prints the preview (size, kept segment, parts) without processing.
+
+### AI assistants – MCP server (PRO)
+
+Let AI assistants (Claude Desktop / Claude Code, VS Code Copilot agent mode, Cursor…) call tVideoAuto through **MCP (Model Context Protocol)** –
+the same way as tNetKit and tFolderAudit: *"download these links in 1080p with the Shorts rule"*, *"which channel is live?"*, *"which jobs failed and why?"*.
+The assistant starts the program itself – nobody types commands.
+
+**On this computer (stdio)** – get the config with the right path in *Settings › AI assistant (MCP)* (**Copy** buttons) or:
+
+```
+tVideoAuto-cli --mcp-config
+claude mcp add tvideoauto -- "C:\Tools\tVideoAuto\tVideoAuto-cli.exe" --mcp     # Claude Code
+```
+
+Claude Desktop: *Settings › Developer › Edit Config* → paste into `claude_desktop_config.json`:
+`{ "mcpServers": { "tvideoauto": { "command": "…\\tVideoAuto-cli.exe", "args": ["--mcp"] } } }`.
+Read-only tools run inside `--mcp`; downloads / processing run in the app – if it is not open it starts in the tray (headless: `--watch`).
+
+**Remote (assistants on the web / phone)** – *Settings › AI assistant (MCP)* › tick **Receive commands remotely via tvideoauto.tinsoftware.net** › Save ›
+**Copy connection link**, then add it to the assistant as an HTTP MCP server (link like `https://tvideoauto.tinsoftware.net/mcp/tva_…`, or
+`https://tvideoauto.tinsoftware.net/mcp` with `Authorization: Bearer tva_…`). This computer only calls out (no open ports); the server only relays and stores nothing.
+The link is a key – if it leaks, click **New token**. Headless: turn on `mcpRemote`, then `tVideoAuto-cli --mcp-remote-url` prints the link.
+
+| Tool | What it does |
+|---|---|
+| `get_status` · `list_queue` · `get_job` | app status, queue, one job's details (progress, files, error) – **read-only** |
+| `get_history` · `list_channels` · `find_videos` · `list_options` | History, watched channels, Library (videos on this computer), profiles / rules / processing presets – **read-only** |
+| `download` · `process_video` · `retry_job` | add links to the queue, process local videos (new files), retry failed jobs |
+| `stop_job` · `watch_channel` | stop a job, watch a channel – **always two steps** |
+| `upload_video` | upload / post with a rule – only with *Let AI assistants upload / post videos*, **always two steps** |
+
+- **Two steps:** the first call returns a **plan and a confirmation code** and the assistant must ask you; only after you agree does it call again with
+  the code. Untick *Let AI assistants act* = read-only. Prompts included: `download_videos`, `channel_report`, `queue_check`.
+- Every call is logged in `mcp-log.csv` (data folder, **Open MCP log** button). Results (video titles, channels, paths) **are sent to that AI provider**.
+  Cookies, passwords and sign-in tokens are never returned.
+- PRO feature: when not activated / trial ended, tools reply with how to activate. Test with `npx @modelcontextprotocol/inspector tVideoAuto-cli --mcp`.
 
 ## 19. Troubleshooting
 
