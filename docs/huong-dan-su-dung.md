@@ -59,7 +59,7 @@ lịch sử, công cụ) nằm trong thư mục `data\` ngay bên cạnh.
 | Thanh đầu | Logo, các nút biểu tượng (rê chuột xem tên): ngôn ngữ **VI / EN**, cỡ chữ, **Hướng dẫn** (mở hướng dẫn này ngay trong app – không cần mạng: mục lục, ô tìm không cần gõ dấu, nút *Mở trong trình duyệt (in)*; phím **F1** mở đúng mục của thẻ đang xem), **Giới thiệu** (phiên bản, **Kiểm tra bản mới**, phím tắt, liên hệ), **Cài đặt** (ngoài cùng bên phải – mở thẻ Cài đặt, **Ctrl+,**) |
 | Hàng dán link | **DÁN LINK** · ô link · **TẢI XUỐNG** · *Tìm video trong mã nguồn trang* · *Trình duyệt trong app* (Windows) · ô **Quy tắc** |
 | Thanh tùy chọn nhanh | **Hồ sơ** · **Loại** · **Chất lượng** · **Định dạng** · **Ảnh bìa** · **Phụ đề** · nút chọn thư mục lưu · mở thư mục lưu · **Tùy chọn tải** |
-| Các thẻ | **Hàng đợi** · **Lịch sử** · **Lịch đăng** · **Thư viện** · **Kênh theo dõi** · **Quy tắc** · **Xử lý video** · **Cài đặt** |
+| Các thẻ | **Hàng đợi** · **Lịch sử** · **Thư viện** · **Kênh theo dõi** · **Quy tắc** · **Xử lý video** · **Lịch đăng** · **Cài đặt** – xếp theo quy trình: tải về → lưu → theo dõi → áp quy tắc → xử lý → đăng |
 | Thanh trạng thái | Nút **Theo dõi: BẬT / TẮT** · số kênh đang theo dõi · dung lượng ổ lưu (thanh %) · giới thiệu tFolderAudit |
 
 **Theo dõi: BẬT / TẮT** (góc dưới trái) bật / tắt toàn bộ việc kiểm tra kênh (live và video mới). Tắt khi bạn muốn máy
@@ -142,6 +142,8 @@ Danh sách mọi video đã tải / ghi / xử lý: thời gian, nền tảng, k
   ● Đã lên YouTube *đỏ* · ● Đã đăng nơi khác *xanh dương* ·
   ● Chờ đăng *vàng* (theo [Lịch đăng](#lịch-đăng) hoặc hết hạn mức YouTube – kèm giờ tự đăng) · ● Lỗi *cam*.
   Thẻ: vạch màu bên trái + chữ trạng thái; bảng: cột *Trạng thái* (trên Windows cả dòng tô theo màu đó).
+- **Lọc theo dạng:** chú giải màu cũng là nút lọc, kèm số video mỗi dạng – bấm *Chờ đăng* để chỉ xem video chờ đăng, bấm thêm *Lỗi* để xem cả hai;
+  bấm lại để bỏ một dạng, bấm *Tất cả* để bỏ lọc.
 - **Nhóm theo:** *Không nhóm · Ngày* (mặc định – *Hôm nay*, *Hôm qua*, rồi từng ngày) *· Kênh · Nhóm kênh* (ô *Nhóm* của kênh
   theo dõi) *· Nền tảng · Loại* (Video / Livestream / Kênh – playlist / Xử lý video). Mỗi nhóm có dòng tiêu đề kèm số video;
   bấm dòng tiêu đề để chọn cả nhóm.
@@ -380,11 +382,22 @@ Video dài 10 phút mất khoảng 1–3 phút với *small* (tuỳ máy).
 Biến **live dài nhiều giờ thành vài clip ngắn đáng xem** (Shorts, Reels, TikTok) – app tự tìm đoạn **tiếng to / reo hò** (so với
 mức thường của chính video, kèm độ "bùng lên" so với vài giây trước) và **chuyển cảnh nhiều**, không cần mạng hay AI.
 
-- **Hộp Cắt clip nổi bật** – *Lịch sử › chuột phải › Cắt clip nổi bật…*, hoặc nút nhỏ 🎬 trên thẻ live đã ghi xong ở Hàng đợi:
-  app phân tích (live vài giờ mất 1–3 phút) rồi gợi ý các đoạn kèm **Điểm** (0–100, so với phần còn lại của video) và **Vì sao**
-  (*tiếng to / reo hò*, *N lần chuyển cảnh*). Đổi **Số clip**, **Dài (giây)**, **Cắt dọc 9:16** – danh sách đổi ngay, không phân tích lại.
-  Chọn đoạn → ảnh giữa đoạn hiện bên phải. **XUẤT** = mỗi đoạn thành một việc *Xử lý video* ở Hàng đợi (`<tên> - clip N.mp4` cạnh
-  video gốc); **Xuất & đăng** = cắt xong tự đăng từng clip theo quy tắc chọn.
+- **Hộp Cắt clip nổi bật** – *Lịch sử ›* nút **Clip nổi bật** (hoặc chuột phải › *Cắt clip nổi bật…*), *Thư viện › chuột phải › Cắt clip nổi bật…*, hoặc nút nhỏ 🎬 trên thẻ live đã ghi xong ở Hàng đợi:
+  hộp có **2 chế độ** dùng chung một trình sửa:
+  - **Clip nổi bật (tự tìm)** – app phân tích (live vài giờ mất 1–3 phút) rồi gợi ý các đoạn kèm **Điểm** (0–100, so với phần còn lại
+    của video) và **Vì sao** (*tiếng to / reo hò*, *N lần chuyển cảnh*). Đổi **Số clip**, **Dài (giây)** – danh sách đổi ngay, không phân tích lại;
+    **Thêm** = thêm một clip tự chọn bắt đầu từ vị trí đang xem.
+  - **Chia phần (tự chọn)** – kiểu *MP4 Splitter*: tự đặt **điểm cắt** để chia video thành nhiều phần liền nhau rồi tích phần cần giữ.
+    **Thêm** (phím **S**) = điểm cắt tại vị trí đang xem · **Bỏ đoạn** = gộp vào phần trước · **Chia đều mỗi … giây** · **Bỏ hết điểm cắt**.
+  - **Trình sửa:** khung hình lớn tại vị trí đang xem (theo khung của *Xử lý thêm* – VD dọc 9:16); **thanh thời gian** có đường xám
+    = độ "sôi động" của video (âm thanh + chuyển cảnh – tìm chỗ hay bằng mắt), các đoạn tô xanh, bấm / kéo để tua, **kéo mép đoạn** đang
+    chọn để chỉnh điểm cắt; nút lùi / tới 5 giây và 1 khung hình; **Đặt đầu** / **Đặt cuối** (phím **I** / **O**) = mép đoạn đang chọn tại
+    vị trí đang xem. Danh sách đoạn có **ô tích** (chỉ xuất đoạn tích), **Bắt đầu · Kết thúc · Dài**; bấm đúp = phát đoạn.
+  - **Phát từ đây** (phím **Space**) / **Phát đoạn** – mở cửa sổ phát đúng vị trí bằng *ffplay* (Windows: tải kèm ffmpeg), *mpv* hoặc *VLC*;
+    máy không có trình phát nào thì mở bằng ứng dụng mặc định. Phím ← → lùi / tới 1 giây (Shift: 5 giây, Ctrl: 1 khung).
+  - **Xử lý thêm mỗi đoạn:** *Không* · *Dọc 9:16 · 1080p* · hoặc một **bộ xử lý đã lưu** ở thẻ Xử lý video (xoay, tốc độ, logo, phụ đề…).
+  - **XUẤT** = mỗi đoạn tích thành một việc *Xử lý video* ở Hàng đợi (`<tên> - clip N.mp4` / `<tên> - phần N.mp4` cạnh video gốc);
+    **Xuất & đăng** = cắt xong tự đăng từng đoạn theo quy tắc chọn.
 - **Tự động sau khi ghi live** – *Quy tắc › Sửa › Xử lý thêm sau khi tải*: **Clip nổi bật sau khi ghi live** (số clip, 0 = tắt),
   **Độ dài mỗi clip**, **Cắt clip dọc 9:16**. Clip lưu cạnh file live và ghi vào Lịch sử (*Đã xử lý*); file live vẫn đăng như thường.
 - **Mẫu** ở thẻ Xử lý video: *Clip nổi bật dọc 9:16 (3 × 45 giây)* = `highlights=3x45;crop=9:16;scale=1080`. Bước `highlights` chạy
@@ -503,7 +516,7 @@ tiếp** của quy tắc (cách video trước ít nhất N giờ, sớm nhất 
 - **YouTube:** tải lên **ngay** ở *Riêng tư* + hẹn giờ công khai – tới giờ YouTube tự công khai, **máy tắt cũng được**.
 - **Nền tảng khác** (Vimeo, Telegram, Facebook…): app **tự đăng khi tới giờ** – app (ở khay) hoặc `tVideoAuto-cli --watch` phải đang chạy;
   máy tắt lúc tới giờ thì đăng ngay khi mở lại. File được giữ tới khi đăng xong mọi nơi.
-- **Thẻ Lịch đăng** (sau Lịch sử): mọi video đã giao khung giờ – **Giờ đăng**, **Trạng thái** (*Chờ tới giờ đăng* · *Chờ tới giờ ·
+- **Thẻ Lịch đăng** (sau Xử lý video; số trên thẻ = video còn chờ đăng, VD *Lịch đăng (3)*): mọi video đã giao khung giờ – **Giờ đăng**, **Trạng thái** (*Chờ tới giờ đăng* · *Chờ tới giờ ·
   YouTube đã hẹn* · *YouTube tự công khai lúc …* · *Đã đăng*), tiêu đề đã chốt, nơi đăng, quy tắc, file. **Đăng ngay** = đăng luôn các
   nơi còn chờ (giờ công khai trên YouTube giữ nguyên – đổi ở YouTube Studio); **Bỏ khỏi lịch** = nơi còn chờ không tự đăng nữa
   (file vẫn giữ, đăng lại từ Lịch sử).
