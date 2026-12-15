@@ -64,7 +64,7 @@ restarts itself to apply the change.
 | Top bar | Logo, icon buttons (hover to see the name): language **VI / EN**, text size, **Guide** (opens this guide inside the app – works offline: contents, search, *Open in browser (print)* button; **F1** jumps to the section for the current tab), **About** (version, **Check for updates**, shortcuts, contact), **Settings** (far right – opens the Settings tab, **Ctrl+,**) |
 | Link row | **PASTE LINK** · link box · **DOWNLOAD** · *Find videos in page source* · *In-app browser* (Windows) · **Rule** box |
 | Quick options bar | **Profile** · **Type** · **Quality** · **Format** · **Thumbnail** · **Subtitles** · save-folder button · open save folder · **Download options** |
-| Tabs | **Queue** · **History** · **Posting schedule** · **Library** · **Watched channels** · **Rules** · **Video tools** · **Settings** |
+| Tabs | **Queue** · **History** · **Library** · **Watched channels** · **Rules** · **Video tools** · **Posting schedule** · **Settings** – in workflow order: download → keep → watch → apply rules → process → post |
 | Status bar | **Watching: ON / OFF** button · number of channels being watched · free space on the save drive (% bar) · tFolderAudit link |
 
 **Watching: ON / OFF** (bottom left) turns all channel checks (lives and new videos) on or off. Turn it off when you want the
@@ -150,6 +150,8 @@ Every video downloaded / recorded / processed: time, platform, channel, size, lo
   ● On YouTube *red* · ● Posted elsewhere *blue* ·
   ● Waiting to post *yellow* (per the [Posting schedule](#posting-schedule) or YouTube quota used up – with the automatic posting time) · ● Error *orange*.
   Cards: a coloured bar on the left + the status text; table: the *Status* column (on Windows the whole row takes that colour).
+- **Filter by kind:** the colour legend doubles as filter buttons with a count for each kind – click *Waiting to post* to see only those, click *Error* too to see both;
+  click again to drop a kind, click *All* to clear the filter.
 - **Group by:** *None · Day* (default – *Today*, *Yesterday*, then each date) *· Channel · Channel group* (the watched channel's
   *Group*) *· Platform · Type* (Video / Livestream / Channel – playlist / Video tools). Each group has a header line with the number
   of videos; click it to select the whole group.
@@ -402,11 +404,23 @@ Turns **a live several hours long into a few short clips worth watching** (Short
 moments (compared with this video's normal level, plus how sharply it rises over the previous seconds) and **busy scene changes**,
 no internet or AI needed.
 
-- **Highlight clips dialog** – *History › right-click › Highlight clips…*, or the small 🎬 button on a finished live card in the Queue:
-  the app analyses the video (a live of a few hours takes 1–3 minutes) and suggests clips with a **Score** (0–100, against the rest of the
-  video) and **Why** (*loud / cheering*, *N scene changes*). Change **Clips**, **Length (s)**, **Vertical 9:16** – the list updates at once
-  without re-analysing. Select a clip → a frame from its middle shows on the right. **EXPORT** = each clip becomes a *Video tools* job in the
-  Queue (`<name> - clip N.mp4` next to the original); **Export & post** = after cutting, each clip is posted with the chosen rule.
+- **Highlight clips dialog** – *History ›* **Highlight clips** button (or right-click › *Highlight clips…*), *Library › right-click › Highlight clips…*, or the small 🎬 button on a finished live card in the Queue:
+  the dialog has **2 modes** sharing one editor:
+  - **Highlights (auto)** – the app analyses the video (a live of a few hours takes 1–3 minutes) and suggests clips with a **Score**
+    (0–100, against the rest of the video) and **Why** (*loud / cheering*, *N scene changes*). Change **Clips**, **Length (s)** – the list
+    updates at once without re-analysing; **Add** = add a clip of your own starting at the current position.
+  - **Split (manual)** – like *MP4 Splitter*: set your own **split points** to cut the video into consecutive parts, then tick the parts to keep.
+    **Add** (**S** key) = split point at the current position · **Remove part** = merge into the previous part · **Split evenly every … s** · **Clear split points**.
+  - **Editor:** a large frame at the current position (in the frame of *Extra processing* – e.g. vertical 9:16); the **timeline** shows a grey
+    curve of the video's "activity" (sound + scene changes – spot the good parts by eye), parts in blue, click / drag to seek, **drag the
+    edges** of the selected part to adjust the cut; back / forward 5 seconds and 1 frame; **Set start** / **Set end** (**I** / **O** keys) =
+    edge of the selected part at the current position. The parts list has **tick boxes** (only ticked parts are exported), **Start · End ·
+    Duration**; double-click = play the part.
+  - **Play from here** (**Space**) / **Play part** – opens a player window at exactly that point with *ffplay* (Windows: downloaded with
+    ffmpeg), *mpv* or *VLC*; with none of them the default app opens the file. ← → keys go back / forward 1 second (Shift: 5 s, Ctrl: 1 frame).
+  - **Extra processing per part:** *None* · *Vertical 9:16 · 1080p* · or a **saved processing preset** from the Video tools tab (rotate, speed, logo, subtitles…).
+  - **EXPORT** = each ticked part becomes a *Video tools* job in the Queue (`<name> - clip N.mp4` / `<name> - part N.mp4` next to the
+    original); **Export & post** = after cutting, each part is posted with the chosen rule.
 - **Automatically after recording a live** – *Rules › Edit › Extra processing after download*: **Highlights after a live** (number of
   clips, 0 = off), **Clip length**, **Vertical 9:16 clips**. Clips are saved next to the live file and added to History
   (*Processed*); the live file is still posted as usual.
@@ -536,7 +550,7 @@ Each finished video gets the rule's **next free time slot** (at least N hours af
 - **Other platforms** (Vimeo, Telegram, Facebook…): the app **posts when the slot arrives** – the app (in the tray) or
   `tVideoAuto-cli --watch` must be running; if the computer was off at that time, it posts as soon as it's back. The file is kept until
   it is posted everywhere.
-- **Posting schedule tab** (after History): every video with a slot – **Post time**, **Status** (*Waiting for post time* · *Waiting ·
+- **Posting schedule tab** (after Video tools; the number on the tab = videos still waiting to post, e.g. *Posting schedule (3)*): every video with a slot – **Post time**, **Status** (*Waiting for post time* · *Waiting ·
   YouTube scheduled* · *YouTube publishes at …* · *Published*), locked title, destinations, rule, file. **Post now** = post the waiting
   destinations right away (the publish time on YouTube stays – change it in YouTube Studio); **Unschedule** = waiting destinations
   won't be posted automatically any more (the file is kept; post again from History).
