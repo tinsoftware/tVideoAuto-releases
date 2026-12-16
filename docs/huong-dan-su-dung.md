@@ -147,6 +147,8 @@ Danh sách mọi video đã tải / ghi / xử lý: thời gian, nền tảng, k
 - **Nhóm theo:** *Không nhóm · Ngày* (mặc định – *Hôm nay*, *Hôm qua*, rồi từng ngày) *· Kênh · Nhóm kênh* (ô *Nhóm* của kênh
   theo dõi) *· Nền tảng · Loại* (Video / Livestream / Kênh – playlist / Xử lý video). Mỗi nhóm có dòng tiêu đề kèm số video;
   bấm dòng tiêu đề để chọn cả nhóm.
+- Thanh nút: **Mở file** (nút chính) · **Mở thư mục** · **Tải lên / đăng** · **Clip nổi bật** · **Thao tác khác ▾** (*Mở link đã đăng · Theo dõi kênh ·
+  Xử lý video · Làm mới · Xóa lịch sử*) · **Nhóm theo** · **Kiểu xem**. Hàng tùy chọn tải (Hồ sơ · Loại · Chất lượng…) chỉ hiện ở thẻ Hàng đợi.
 - **Mở file · Mở thư mục · Mở link đã đăng** (YouTube hoặc nền tảng khác; đăng nhiều nơi → hiện danh sách chọn từng link + *Sao chép tất cả link*; cũng có ở menu chuột phải) · **Làm mới** · **Xóa lịch sử** (chỉ xóa danh sách, không xóa file).
 - **Tải lên / đăng:** chọn một hay nhiều video (file còn trên máy) → chọn **quy tắc** có nơi đăng (YouTube và / hoặc Vimeo,
   Dailymotion, PeerTube, Telegram – mục 14) → mỗi video thành một việc *Tải lên / đăng* ở Hàng đợi. Tiêu đề, mô tả, thẻ, chế độ
@@ -181,6 +183,8 @@ từ nơi khác – để tìm, sắp xếp và dùng tiếp (xử lý, tải l�
 - **Kiểu xem:** **Thẻ (ảnh bìa)** (mặc định) hoặc **Bảng**. Ảnh bìa lấy từ Lịch sử (video tải bằng tVideoAuto); video khác app tạo
   ảnh ở nền bằng ffmpeg (khung giây thứ 3, lưu trong thư mục dữ liệu `library-thumbs`) – thẻ tự hiện ảnh khi tạo xong.
 - **Nhóm theo:** *Không nhóm · Thư mục · Ngày sửa* (*Hôm nay*, *Hôm qua*, ngày). Bấm tiêu đề nhóm (kiểu thẻ) để chọn cả nhóm.
+- Thanh nút: **Quét lại** · **Thư mục quét** · **Mở file** · **Mở thư mục** · **Tải lên / đăng** · **Thao tác khác ▾** (*Xử lý video ·
+  Cắt clip nổi bật… · Đổi tên theo mẫu… · Chuyển vào thư mục… · Chuyển vào Thùng rác · Xuất CSV*) · Kiểu xem · Nhóm theo · Sắp xếp · **Tìm nâng cao**.
 - **Thao tác** (nút trên thanh hoặc chuột phải, chọn nhiều bằng Ctrl / Shift): **Mở file** (Enter / nhấp đúp) · **Mở thư mục** ·
   *Sao chép đường dẫn* · **Xử lý video** (gửi sang thẻ Xử lý video) · **Tải lên / đăng** (theo quy tắc, như ở Lịch sử – file
   không có trong Lịch sử thì tiêu đề lấy theo tên file) · *Mở link gốc* (video tải bằng tVideoAuto) · **Chuyển vào Thùng rác**
@@ -369,7 +373,7 @@ lên YouTube. Tích *Giữ cả file gốc* nếu muốn giữ bản chưa xử 
 Bước **Phụ đề tự động** (`subs`) nghe tiếng trong video và viết thành phụ đề – chạy **ngay trên máy** bằng whisper.cpp (không gửi
 video đi đâu, không cần mạng sau khi tải mô hình), sau các bước khác của chuỗi.
 
-1. *Cài đặt › Công cụ & cập nhật › Mô hình nhận dạng giọng nói*: chọn **Mô hình** (*Nhanh – base* · *Cân bằng – small*, khuyên dùng ·
+1. *Cài đặt › Công cụ › Mô hình nhận dạng giọng nói*: chọn **Mô hình** (*Nhanh – base* · *Cân bằng – small*, khuyên dùng ·
    *Chính xác nhất – turbo*, chậm hơn), **Ngôn ngữ nói** (*Tự nhận ra* hoặc chọn sẵn) → **Tải mô hình / cài whisper.cpp** (Windows tự tải
    cả whisper.cpp; macOS: `brew install whisper-cpp`; Linux: cài gói `whisper-cpp` hoặc tự build rồi đặt `whisper-cli` vào PATH).
 2. Thêm bước *Phụ đề tự động*: **.srt** → file `<tên>.<ngôn ngữ>.srt` cạnh video (trình phát và YouTube đều đọc được);
@@ -547,7 +551,7 @@ lưới cách đều như cũ.
 
   Nên đặt `{chapters}` **cuối mô tả** (sau phần giới thiệu, link). YouTube chỉ hiện chương khi: chương đầu **00:00**, **≥ 3 chương**,
   mỗi chương **≥ 10 giây** – không đạt thì biến để trống (không làm hỏng mô tả). Shorts không có chương. Video chưa có phụ đề thì app
-  tự nhận dạng giọng nói trước (cần mô hình ở *Cài đặt › Công cụ & cập nhật*). Nên sửa tên chương ở YouTube Studio nếu cần gọn hơn.
+  tự nhận dạng giọng nói trước (cần mô hình ở *Cài đặt › Công cụ*). Nên sửa tên chương ở YouTube Studio nếu cần gọn hơn.
 
 ### Ảnh bìa tự động
 
@@ -683,8 +687,9 @@ Cột trái chọn nhóm cài đặt, mỗi nhóm một trang riêng (dài thì 
 | **Tải lên & đăng** | Theo dõi lượt xem sau khi đăng · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – xem [mục 14](#14-tải-lên-youtube--nền-tảng-khác) |
 | **Telegram** | Gửi link từ điện thoại – xem [mục 12](#12-gửi-link-từ-điện-thoại-qua-telegram) |
 | **Trợ lý AI (MCP)** | PRO – cho Claude, VS Code Copilot, Cursor… điều khiển tVideoAuto: cho phép kết nối · cho thao tác · cho tải lên / đăng · đoạn cấu hình (nút Sao chép) · MCP từ xa – xem [mục 18](#18-bản-dòng-lệnh-máy-chủ), phần *Trợ lý AI* |
-| **Ứng dụng liên kết** | Các app máy tính tinsoftware (tFolderAudit, tNetKit) tự tìm thấy nhau trên máy (mỗi app tự ghi danh khi mở – không cần quyền quản trị): trạng thái (phiên bản, đường dẫn) · **Mở** · **Cài / cài lại…** (tải bản mới nhất từ trang phát hành chính thức, kiểm tra SHA-256 – Linux: cài gói ở trang tải) · **Chọn đường dẫn…** (app đặt ở chỗ khác) · **Giới thiệu** |
-| **Công cụ & cập nhật** | yt-dlp, ffmpeg: **Cài / cài lại** · **Mô hình nhận dạng giọng nói** (phụ đề tự động – mô hình, ngôn ngữ nói, **Tải mô hình / cài whisper.cpp**) · **Cập nhật yt-dlp** · Tự kiểm tra bản mới khi mở app · **Kiểm tra cập nhật** · **Dọn dẹp bản cũ** (bản cập nhật cũ & file tạm) |
+| **Ứng dụng liên kết** | Các app máy tính tinsoftware (tFolderAudit, tNetKit, tCleanKit) tự tìm thấy nhau trên máy (mỗi app tự ghi danh khi mở – không cần quyền quản trị): trạng thái (phiên bản, đường dẫn) · **Mở** · **Cài / cài lại…** (tải bản mới nhất từ trang phát hành chính thức, kiểm tra SHA-256 – Linux: cài gói ở trang tải) · **Chọn đường dẫn…** (app đặt ở chỗ khác) · **Giới thiệu** |
+| **Công cụ** | yt-dlp, ffmpeg: **Cài / cài lại** · **Mô hình nhận dạng giọng nói** (phụ đề tự động – mô hình, ngôn ngữ nói, **Tải mô hình / cài whisper.cpp**) · **Cập nhật yt-dlp** |
+| **Bản quyền & cập nhật** | **Bản quyền Pro**: trạng thái (dùng thử / Pro) · **Kích hoạt Pro…** · **Mua bản quyền** – [Kích hoạt Pro](#kích-hoạt-pro) · **Cập nhật tVideoAuto**: Tự kiểm tra bản mới khi mở app · **Kiểm tra bản mới** · **Dọn dẹp bản cũ** (bản cập nhật cũ & file tạm) |
 
 ### Tự dọn ổ đĩa
 
@@ -700,6 +705,8 @@ Cột trái chọn nhóm cài đặt, mỗi nhóm một trang riêng (dài thì 
   File đi kèm cùng tên (ảnh bìa, phụ đề…) đi theo video.
 - **Xem trước & dọn ngay**: liệt kê video sẽ dọn (tên, dung lượng, ngày) → xác nhận. Ngoài ra app tự chạy **2 phút sau khi mở** rồi
   **mỗi 6 giờ** (cả `--watch`); kết quả hiện như thông báo, nhật ký `cleanup-log.csv` trong thư mục dữ liệu.
+- **Dọn rác khác…**: mở **tCleanKit** (thẻ Dọn dẹp) để dọn file tạm, cache trình duyệt, Windows Update, Zalo, cache AI & lập trình –
+  xem trước, cách ly, hoàn tác. Chưa có tCleanKit → app đề nghị tải & cài từ trang phát hành chính thức.
 - Dòng lệnh: `tVideoAuto-cli --cleanup --dry-run` (chỉ liệt kê) · `tVideoAuto-cli --cleanup` (dọn theo cài đặt).
 
 **Lịch sự với nền tảng:** app giới hạn số tải song song trên mỗi nền tảng, giãn cách các lần hỏi, bắt đầu so le vài giây; khi nền
@@ -708,19 +715,19 @@ tảng báo gọi quá dày (HTTP 429 / captcha) app **tự nghỉ** 1 → 2 →
 ## 16. Cập nhật app
 
 - App tự kiểm tra bản mới khi mở (tối đa 1 lần / ngày). Có bản mới → thanh đầu hiện nút **Có bản mới …**; bấm vào là app tải,
-  kiểm tra toàn vẹn (SHA-256), thay file và **tự mở lại**. Hoặc bấm nút **Giới thiệu** (ⓘ) › **Kiểm tra bản mới**, hay *Cài đặt › Công cụ & cập nhật › Kiểm tra cập nhật*.
+  kiểm tra toàn vẹn (SHA-256), thay file và **tự mở lại**. Hoặc bấm nút **Giới thiệu** (ⓘ) › **Kiểm tra bản mới**, hay *Cài đặt › Bản quyền & cập nhật › Kiểm tra bản mới*.
 - Khung **Có bản mới** hiện mục **Có gì mới** – danh sách thay đổi của bản đó (cũng có trên trang phát hành), rồi chọn **Cập nhật ngay**
   (máy không tự cập nhật được thì **Mở trang tải về**) hoặc **Để sau**; tích **Bỏ qua bản này** để không nhắc lại bản đó.
 - Các video đang tải sẽ dừng khi cập nhật – nên cập nhật lúc rảnh.
 - **Dọn dẹp bản cũ** xóa bản cũ và file tạm của các lần cập nhật trước (app cũng tự dọn khi mở).
 - **yt-dlp** (bộ tải) nên cập nhật thường xuyên – các nền tảng hay đổi cách hoạt động. App tự cập nhật theo *Tùy chọn tải*;
-  khi một nền tảng đột nhiên tải lỗi: *Cài đặt › Công cụ & cập nhật › Cập nhật yt-dlp*.
+  khi một nền tảng đột nhiên tải lỗi: *Cài đặt › Công cụ › Cập nhật yt-dlp*.
 
 ### Kích hoạt Pro
 
 - Lần chạy đầu app tự **dùng thử Pro 30 ngày**; hết hạn thì các tính năng **PRO** khóa lại, phần miễn phí (tải video, ghi live,
   theo dõi kênh, quy tắc, xử lý video, Thư viện, tải lên…) vẫn dùng bình thường. Tính năng PRO hiện có: từ 2 biến ngẫu nhiên trở lên · Trợ lý AI (MCP).
-- Mở **Giới thiệu** (ⓘ) › **Kích hoạt Pro** – màn hình hiện trạng thái (*Dùng thử Pro: còn N ngày* / *Pro – tên người dùng*),
+- Mở *Cài đặt › Bản quyền & cập nhật* › **Kích hoạt Pro…** (hoặc **Giới thiệu** (ⓘ) › **Kích hoạt Pro**) – màn hình hiện trạng thái (*Dùng thử Pro: còn N ngày* / *Pro – tên người dùng*),
   **mã máy** (nút *Chép mã máy*) và ô nhập mã:
   - **Mã ngắn** `TVA-XXXX-XXXX-XXXX-XXXX` → **Kích hoạt** (online, máy chủ đếm số máy đã dùng mã).
   - **Mã dài** `TVA1-…` hoặc **file `.lic`** (*Mở file .lic…* / *Dán*) → kích hoạt **không cần mạng**.
@@ -815,7 +822,7 @@ Link là chìa khoá – lộ thì bấm **Tạo mã mới**. Máy chủ không 
 
 | Hiện tượng | Cách xử lý |
 |---|---|
-| Một nền tảng đột nhiên tải lỗi hàng loạt | *Cài đặt › Công cụ & cập nhật › Cập nhật yt-dlp* |
+| Một nền tảng đột nhiên tải lỗi hàng loạt | *Cài đặt › Công cụ › Cập nhật yt-dlp* |
 | *Cần đăng nhập* / riêng tư / giới hạn tuổi / Instagram lỗi | Dùng *Trình duyệt trong app* hoặc cookies – [mục 11](#11-video-cần-đăng-nhập-facebook-instagram-riêng-tư) |
 | *Bị giới hạn tạm thời (429)* / captcha | App tự nghỉ rồi thử lại. Giảm số tải cùng lúc, tăng thời gian kiểm tra kênh (live ≥ 60 giây) |
 | YouTube báo *xác minh bạn không phải bot* | Dùng cookies (đăng nhập), cập nhật yt-dlp, giảm tần suất |
