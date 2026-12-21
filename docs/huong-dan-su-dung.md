@@ -419,7 +419,7 @@ Video riêng tư, giới hạn tuổi, Instagram, bài trong nhóm Facebook… c
    trong app. Cookie chỉ lưu trên máy này. Lần đầu app tự cài *Microsoft Edge WebView2* nếu máy chưa có rồi mở lại.
    Đang xem trang nào, bấm **Tìm video trên trang** để liệt kê mọi video trên trang đó (kể cả video trong bình luận, story) rồi tải.
 2. **Lấy cookies từ trình duyệt** (Chrome, Edge, Firefox…) – nên đóng trình duyệt trước (Chrome đang mở có thể khóa file).
-3. **File cookies.txt** (định dạng Netscape, xuất bằng tiện ích trình duyệt) – ưu tiên hơn 2 cách trên.
+3. **File cookies.txt** (định dạng Netscape, xuất bằng tiện ích trình duyệt) – ưu tiên hơn 2 cách trên. File **JSON** (VD tiện ích Cookie-Editor › Export › JSON) hoặc cookies.txt thiếu dòng đầu *# Netscape HTTP Cookie File* app tự chuyển đổi; file không đọc được thì app báo khi lưu cài đặt và tải không kèm cookie (không làm hỏng mọi lần tải).
 
 **Tìm video trong mã nguồn trang** (nút cạnh ô dán link): trang đã lưu (.html) hoặc mã nguồn trang dán vào → liệt kê video
 trong đó (video bình luận Facebook, story…). Kéo thả file `.html` vào cửa sổ cũng được.
@@ -834,6 +834,7 @@ Link là chìa khoá – lộ thì bấm **Tạo mã mới**. Máy chủ không 
 | YouTube báo *xác minh bạn không phải bot* | Dùng cookies (đăng nhập), cập nhật yt-dlp, giảm tần suất |
 | Kênh báo *ĐANG LIVE · ổ lưu sắp đầy – chưa ghi* | Ổ lưu còn trống dưới mức *Giữ trống tối thiểu* (Cài đặt › Tải xuống): app không ghi live để khỏi hỏng giữa chừng. Giải phóng ổ, bật *Tự dọn ổ đĩa* hoặc **Dọn rác khác…** (tCleanKit) |
 | Kênh live nhưng app không ghi | Kiểm tra: nút **Theo dõi: BẬT**, kênh không bị tắt, trong *khung giờ* / *lịch theo dõi*, kênh không đang *tạm hoãn* (đã bấm Dừng phiên này) |
+| Live TikTok báo *Live giới hạn độ tuổi (18+)* | Người phát đặt live chỉ cho người lớn – TikTok chỉ đưa luồng phát cho **tài khoản đã đăng nhập** (đủ tuổi). Đăng nhập TikTok rồi chọn nguồn cookies ở *Cài đặt › Đăng nhập & cookies*: Windows nên dùng **Trình duyệt trong app** hoặc **Firefox** (Chrome / Edge mới khoá cookie với công cụ khác), hoặc file cookies.txt. App tự thử lại trên chính thẻ đó |
 | Live TikTok báo *chưa lấy được luồng phát* | TikTok báo kênh đang live nhưng không đưa link luồng (hay gặp ở một số vùng). Kênh chỉ phát H.265 app tự lấy luồng H.265 – cần ffmpeg mới (*Cài đặt › Công cụ › Cài / cài lại*; Linux: ffmpeg mới nhất). App giữ **một thẻ** cho kênh và tự thử lại trên chính thẻ đó, giãn dần 5 → 10 → 20 → 30 phút; phiên live mới thì thử ngay |
 | Một kênh live bị ghi nhiều lần, bản sau báo *Trùng nội dung với…* | Kênh phát lại video quay sẵn, mỗi lần live ngắt / phát lại là một bản ghi. App không đăng lại bản trùng; muốn đỡ đầy ổ: quy tắc › tích *Bản ghi live trùng nội dung: chuyển vào Thùng rác* |
 | Không bắt đầu việc mới, báo ổ đầy | Giải phóng ổ hoặc giảm *Giữ trống tối thiểu* |
