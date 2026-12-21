@@ -444,7 +444,7 @@ Private or age-restricted videos, Instagram, Facebook group posts… need you to
    it is missing and restarts.
    On any page, click **Find videos on page** to list every video on it (including videos in comments and stories), then download.
 2. **Use cookies from browser** (Chrome, Edge, Firefox…) – close the browser first (an open Chrome may lock the file).
-3. **A cookies.txt file** (Netscape format, exported with a browser extension) – takes priority over the two options above.
+3. **A cookies.txt file** (Netscape format, exported with a browser extension) – takes priority over the two options above. **JSON** files (e.g. Cookie-Editor › Export › JSON) and cookies.txt files missing the *# Netscape HTTP Cookie File* first line are converted automatically; an unreadable file is reported when you save settings and downloads run without cookies (instead of every download failing).
 
 **Find videos in page source** (button next to the link box): a saved page (.html) or pasted page source → lists the videos in
 it (Facebook comment videos, stories…). You can also drag an `.html` file onto the window.
@@ -884,6 +884,7 @@ The link is a key – if it leaks, click **New token**. Headless: turn on `mcpRe
 | YouTube asks to *confirm you're not a bot* | Use cookies (sign in), update yt-dlp, check less often |
 | A channel shows *LIVE · storage almost full – not recording* | Free space on the storage drive is below *Keep at least free* (Settings › Download): the app doesn't record live so recordings don't break halfway. Free up space, turn on *Auto disk cleanup* or use **Clean other junk…** (tCleanKit) |
 | A channel is live but the app does not record | Check: **Watching: ON**, the channel is not turned off, you are inside its *watch hours* / the *watch schedule*, the channel is not *on hold* (you stopped this session) |
+| TikTok live shows *Age-restricted live (18+)* | The creator limited the live to adults – TikTok only gives the stream to **signed-in** (adult) accounts. Sign in to TikTok and pick a cookie source in *Settings › Sign-in & cookies*: on Windows use the **in-app browser** or **Firefox** (recent Chrome / Edge lock their cookies from other tools), or a cookies.txt file. The app retries on the same card |
 | TikTok live shows *no stream could be fetched yet* | TikTok says the channel is live but gives no stream link (common in some regions). For channels that only stream H.265 the app picks the H.265 stream – this needs a recent ffmpeg (*Settings › Tools › Install / reinstall*; Linux: the latest ffmpeg). The app keeps **one card** per channel and retries on that card, waiting 5 → 10 → 20 → 30 minutes; a new live session is tried at once |
 | A live channel is recorded several times and later copies say *Duplicate of …* | The channel replays a pre-recorded video; each break / restart is a new recording. The app does not post duplicates again; to save disk space tick *Duplicate live recordings: move to Trash* in the rule |
 | No new jobs start, drive full warning | Free up disk space or lower *Keep at least free* |
