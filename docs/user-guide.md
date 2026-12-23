@@ -61,7 +61,7 @@ restarts itself to apply the change.
 
 | Area | Contents |
 |---|---|
-| Top bar | Logo, icon buttons (hover to see the name): language **VI / EN**, text size, **Guide** (opens this guide inside the app – works offline: contents, search, *Open in browser (print)* button; **F1** jumps to the section for the current tab), **About** (version, **Check for updates**, shortcuts, contact), **Settings** (far right – opens the Settings tab, **Ctrl+,**) |
+| Top bar | Logo (click the logo / app name = **About**), **version button** (always shown, colour = update status – [Updating the app](#16-updating-the-app)), icon buttons (hover to see the name): language **VI / EN**, text size, **Guide** (opens this guide inside the app – works offline: contents, search, *Open in browser (print)* button; **F1** jumps to the section for the current tab), **About** (version, **Check for updates**, shortcuts, contact), **Settings** (far right – opens the Settings tab, **Ctrl+,**) |
 | Link row | **PASTE LINK** · link box · **DOWNLOAD** · *Find videos in page source* · *In-app browser* (Windows) · **Rule** box |
 | Quick options bar | **Profile** · **Type** · **Quality** · **Format** · **Thumbnail** · **Subtitles** · save-folder button · open save folder · **Download options** |
 | Tabs | **Queue** · **History** · **Library** · **Watched channels** · **Rules** · **Video tools** · **Posting schedule** · **Settings** – in workflow order: download → keep → watch → apply rules → process → post |
@@ -235,7 +235,7 @@ and videos from elsewhere – so you can find, sort and reuse them (process, upl
 | **Group** | e.g. *Sales*, *Partner A* – top-level folder when the rule uses `{group}` |
 | **Auto-detect & record livestreams** · *Check live every (seconds)* | Records from the first minute of a live. 60 seconds is reasonable – checking too often may get you temporarily blocked |
 | **Auto-download newly posted videos** · *Check new videos every (minutes)* | The first check **only marks existing videos** – it does not download the whole channel |
-| **Watch hours** | e.g. `19:00-23:59;05:00-08:00` · across midnight `22:00-02:00` · by weekday `Mon-Fri 19:00-23:00; Sat+Sun` · empty = all day |
+| **Watch hours** | e.g. `19:00-23:59;05:00-08:00` · across midnight `22:00-02:00` · by weekday `Mon-Fri 19:00-23:00; Sat+Sun` · empty = all day. Channels with hours get **priority** live checks during them; all-day channels are spaced out (Settings › Channel watch & live › Max live checks) – set hours for channels that go live at fixed times so they are never delayed |
 | **Download profile / Quality** | For this channel only |
 | **Processing rule** | Folders, file names, merging / splitting lives, YouTube upload |
 | **Save folder / File name** | Override the rule for this channel (e.g. straight into the main folder) |
@@ -726,14 +726,14 @@ The left column picks a settings group; each group has its own page (long pages 
 |---|---|
 | **General** | Language, text size · **Start with the computer** (hidden in the tray) · Closing the window = minimize to the system tray · Start minimized · Notify when a channel goes live, has a new video, or a video is uploaded to YouTube |
 | **Download** | Save folder · **Keep at least free (MB)** – below this, no new job starts and running jobs stop safely (default 2048, 0 = off) · **Auto disk cleanup** (see below) · Download options · Move finished videos to the History tab · Videos downloaded at once · Max simultaneous downloads per platform · Delay between requests to the same platform · Prefer H.264 + AAC · Speed limit · Proxy · Clipboard download suggestions ([section 13](#13-clipboard-download-suggestions)) |
-| **Channel watch & live** | Start channel watching when the app opens · Channel watch schedule · Schedule new-video downloads · Livestreams recorded at once · Random wait before recording a live · **TikTok live stream**: *Sharpest* (default) / *Prefer H.264* |
+| **Channel watch & live** | Start channel watching when the app opens · Channel watch schedule · Schedule new-video downloads · **Max live checks (per minute per platform)** (default 10 – channels with their own hours get priority during those hours; all-day channels share the rest, their interval stretches automatically at random times; when the platform rate-limits it stretches more and only shrinks after 30 quiet minutes; 0 = no limit) · Livestreams recorded at once · Random wait before recording a live · **TikTok live stream**: *Sharpest* (default) / *Prefer H.264* |
 | **Sign-in & cookies** | See [section 11](#11-videos-that-need-sign-in-facebook-instagram-private) |
 | **Upload & publish** | Track post-upload views · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – see [section 14](#14-uploading-to-youtube--other-platforms) |
 | **Telegram** | Sending links from your phone – see [section 12](#12-sending-links-from-your-phone-via-telegram) |
 | **AI assistant (MCP)** | PRO – let Claude, VS Code Copilot, Cursor… control tVideoAuto: allow connections · allow actions · allow uploads / posts · config snippets (Copy buttons) · remote MCP – see [section 18](#18-command-line-servers), *AI assistants* |
-| **Linked apps** | tinsoftware desktop apps (tFolderAudit, tNetKit, tCleanKit) find each other on this computer (each app registers itself when opened – no admin rights needed): status (version, path) · **Open** · **Install / reinstall…** (latest version from the official release page, SHA-256 checked – Linux: install the package from the download page) · **Choose path…** (app stored elsewhere) · **About** |
+| **Linked apps** | tinsoftware desktop apps (tFolderAudit, tNetKit, tCleanKit) find each other on this computer (each app registers itself when opened – no admin rights needed): status (version, path) · **Open** · **Install / reinstall…** (latest version from the official release page, SHA-256 checked – Linux: install the package from the download page) · **Choose path…** (app stored elsewhere) · **Move…** (only when the app is installed – copies it to a new folder, checks every file, deletes the old one, fixes shortcuts) · **About**. Download & install: choose a folder – the app installs **straight into it** (a folder with other files asks to use a subfolder) |
 | **Tools** | yt-dlp, ffmpeg: **Install / reinstall** · **Speech recognition model** (auto subtitles – model, spoken language, **Get model / install whisper.cpp**) · **Update yt-dlp** |
-| **License & updates** | **Pro license**: status (trial / Pro) · **Activate Pro…** · **Buy a license** – [Activate Pro](#activate-pro) · **tVideoAuto updates**: Check for updates on startup · **Check for updates** · **Clean up old versions** (old update files & temp files) |
+| **License & updates** | **Pro license**: status (trial / Pro) · **Activate Pro…** · **Buy a license** – [Activate Pro](#activate-pro) · **tVideoAuto updates**: Check for updates on startup · **Check for updates** · **Clean up old versions** (old update files & temp files) · **Install folder**: path · **Open folder** · **Move…** (copies the whole install folder to a new place, reopens the app there and deletes the old folder; fixes shortcuts, start with the computer, AI assistants – running jobs stop) |
 
 ### Auto disk cleanup
 
@@ -760,8 +760,11 @@ and retries. Keep the defaults to avoid being blocked.
 
 ## 16. Updating the app
 
-- The app checks for a new version on startup (at most once a day). When one is available the top bar shows an
-  **Update … available** button; click it and the app downloads it, verifies it (SHA-256), replaces its files and **restarts**.
+- **Version button** (first of the right-hand top bar buttons, always shown): **green** = up to date (click → About, with the check time) ·
+  **orange** = *X available* / *Restart to update* (click → update box) · **red** = *… · outdated* (the new version came out ≥ 30 days ago or you are ≥ 2 versions behind) ·
+  **dark** = not checked yet (click to check). In a narrow window it shrinks to icon + version.
+- The app checks for a new version on startup (at most once a day). When one is available the version button turns orange
+  **… available**; click it and the app downloads it, verifies it (SHA-256), replaces its files and **restarts**.
   Or click **About** (ⓘ) › **Check for updates**, or *Settings › License & updates › Check for updates*.
 - The **new version** box shows **What's new** – the list of changes in that version (also on the release page) – then choose **Update now**
   (or **Open download page** when this computer can't update itself) or **Later**; tick **Skip this version** to stop reminders for it.
