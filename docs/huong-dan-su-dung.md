@@ -56,7 +56,7 @@ lịch sử, công cụ) nằm trong thư mục `data\` ngay bên cạnh.
 
 | Vùng | Nội dung |
 |---|---|
-| Thanh đầu | Logo, các nút biểu tượng (rê chuột xem tên): ngôn ngữ **VI / EN**, cỡ chữ, **Hướng dẫn** (mở hướng dẫn này ngay trong app – không cần mạng: mục lục, ô tìm không cần gõ dấu, nút *Mở trong trình duyệt (in)*; phím **F1** mở đúng mục của thẻ đang xem), **Giới thiệu** (phiên bản, **Kiểm tra bản mới**, phím tắt, liên hệ), **Cài đặt** (ngoài cùng bên phải – mở thẻ Cài đặt, **Ctrl+,**) |
+| Thanh đầu | Logo (bấm logo / tên app = **Giới thiệu**), **nút phiên bản** (luôn hiện, màu = tình trạng cập nhật – [Cập nhật app](#16-cập-nhật-app)), các nút biểu tượng (rê chuột xem tên): ngôn ngữ **VI / EN**, cỡ chữ, **Hướng dẫn** (mở hướng dẫn này ngay trong app – không cần mạng: mục lục, ô tìm không cần gõ dấu, nút *Mở trong trình duyệt (in)*; phím **F1** mở đúng mục của thẻ đang xem), **Giới thiệu** (phiên bản, **Kiểm tra bản mới**, phím tắt, liên hệ), **Cài đặt** (ngoài cùng bên phải – mở thẻ Cài đặt, **Ctrl+,**) |
 | Hàng dán link | **DÁN LINK** · ô link · **TẢI XUỐNG** · *Tìm video trong mã nguồn trang* · *Trình duyệt trong app* (Windows) · ô **Quy tắc** |
 | Thanh tùy chọn nhanh | **Hồ sơ** · **Loại** · **Chất lượng** · **Định dạng** · **Ảnh bìa** · **Phụ đề** · nút chọn thư mục lưu · mở thư mục lưu · **Tùy chọn tải** |
 | Các thẻ | **Hàng đợi** · **Lịch sử** · **Thư viện** · **Kênh theo dõi** · **Quy tắc** · **Xử lý video** · **Lịch đăng** · **Cài đặt** – xếp theo quy trình: tải về → lưu → theo dõi → áp quy tắc → xử lý → đăng |
@@ -220,7 +220,7 @@ Thẻ **Kênh theo dõi › Thêm kênh**:
 | **Nhóm** | VD *Bán hàng*, *Đối tác A* – thư mục cấp 1 khi quy tắc có `{group}` |
 | **Tự phát hiện & ghi livestream** · *Kiểm tra live mỗi (giây)* | Kênh lên live là ghi ngay. 60 giây là hợp lý – kiểm tra quá dày dễ bị chặn tạm thời |
 | **Tự tải video mới đăng** · *Kiểm tra mỗi (phút)* | Lần kiểm tra đầu **chỉ đánh dấu video đã có**, không tải lại cả kênh |
-| **Khung giờ theo dõi** | VD `19:00-23:59;05:00-08:00` · qua nửa đêm `22:00-02:00` · theo thứ `T2-T6 19:00-23:00; T7+CN` · trống = cả ngày |
+| **Khung giờ theo dõi** | VD `19:00-23:59;05:00-08:00` · qua nửa đêm `22:00-02:00` · theo thứ `T2-T6 19:00-23:00; T7+CN` · trống = cả ngày. Kênh có khung giờ được **ưu tiên** kiểm tra live trong khung đó; kênh cả ngày được giãn ra (Cài đặt › Theo dõi kênh & live › Kiểm tra live tối đa) – đặt khung giờ cho kênh hay live giờ cố định để không bị chậm |
 | **Hồ sơ tải / Chất lượng** | Riêng cho kênh này |
 | **Quy tắc xử lý** | Thư mục, tên file, nối / chia phần live, tải lên YouTube |
 | **Thư mục lưu / Tên file** | Ghi đè quy tắc cho riêng kênh (VD thẳng vào thư mục chính) |
@@ -683,14 +683,14 @@ Cột trái chọn nhóm cài đặt, mỗi nhóm một trang riêng (dài thì 
 |---|---|
 | **Chung** | Ngôn ngữ, cỡ chữ · **Khởi động cùng máy tính** (chạy ẩn ở khay) · Đóng cửa sổ = thu xuống khay · Mở app ở dạng thu nhỏ · Thông báo khi kênh bắt đầu live, có video mới, đã tải lên YouTube |
 | **Tải xuống** | Thư mục lưu video · **Giữ trống tối thiểu (MB)** – ổ còn dưới mức này thì không bắt đầu việc mới, dừng an toàn việc đang chạy (mặc định 2048, 0 = tắt) · **Tự dọn ổ đĩa** (xem dưới) · Tùy chọn tải · Video tải xong tự chuyển sang Lịch sử · Số video tải cùng lúc · Tối đa tải cùng lúc trên một nền tảng · Giãn cách giữa các lần hỏi cùng nền tảng · Ưu tiên H.264 + AAC · Giới hạn tốc độ · Proxy · Gợi ý tải từ bảng tạm ([mục 13](#13-gợi-ý-tải-từ-bảng-tạm)) |
-| **Theo dõi kênh & live** | Bật theo dõi kênh khi mở app · Lịch theo dõi kênh · Lập lịch tải video mới · Số livestream ghi cùng lúc · Chờ ngẫu nhiên trước khi ghi live · **Luồng live TikTok**: *Nét nhất* (mặc định) / *Ưu tiên H.264* |
+| **Theo dõi kênh & live** | Bật theo dõi kênh khi mở app · Lịch theo dõi kênh · Lập lịch tải video mới · **Kiểm tra live tối đa (lượt / phút mỗi nền tảng)** (mặc định 10 – kênh có khung giờ riêng được ưu tiên trong khung đó; kênh cả ngày chia phần còn lại, chu kỳ tự giãn và rải ngẫu nhiên; nền tảng báo giới hạn thì giãn thêm, 30 phút yên ổn mới rút lại; 0 = không giới hạn) · Số livestream ghi cùng lúc · Chờ ngẫu nhiên trước khi ghi live · **Luồng live TikTok**: *Nét nhất* (mặc định) / *Ưu tiên H.264* |
 | **Đăng nhập & cookies** | Xem [mục 11](#11-video-cần-đăng-nhập-facebook-instagram-riêng-tư) |
 | **Tải lên & đăng** | Theo dõi lượt xem sau khi đăng · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – xem [mục 14](#14-tải-lên-youtube--nền-tảng-khác) |
 | **Telegram** | Gửi link từ điện thoại – xem [mục 12](#12-gửi-link-từ-điện-thoại-qua-telegram) |
 | **Trợ lý AI (MCP)** | PRO – cho Claude, VS Code Copilot, Cursor… điều khiển tVideoAuto: cho phép kết nối · cho thao tác · cho tải lên / đăng · đoạn cấu hình (nút Sao chép) · MCP từ xa – xem [mục 18](#18-bản-dòng-lệnh-máy-chủ), phần *Trợ lý AI* |
-| **Ứng dụng liên kết** | Các app máy tính tinsoftware (tFolderAudit, tNetKit, tCleanKit) tự tìm thấy nhau trên máy (mỗi app tự ghi danh khi mở – không cần quyền quản trị): trạng thái (phiên bản, đường dẫn) · **Mở** · **Cài / cài lại…** (tải bản mới nhất từ trang phát hành chính thức, kiểm tra SHA-256 – Linux: cài gói ở trang tải) · **Chọn đường dẫn…** (app đặt ở chỗ khác) · **Giới thiệu** |
+| **Ứng dụng liên kết** | Các app máy tính tinsoftware (tFolderAudit, tNetKit, tCleanKit) tự tìm thấy nhau trên máy (mỗi app tự ghi danh khi mở – không cần quyền quản trị): trạng thái (phiên bản, đường dẫn) · **Mở** · **Cài / cài lại…** (tải bản mới nhất từ trang phát hành chính thức, kiểm tra SHA-256 – Linux: cài gói ở trang tải) · **Chọn đường dẫn…** (app đặt ở chỗ khác) · **Di chuyển…** (chỉ hiện khi app đã có – chép sang thư mục mới, kiểm tra đủ tệp rồi xoá chỗ cũ, sửa lối tắt) · **Giới thiệu**. Tải & cài: chọn thư mục – cài **thẳng vào thư mục đó** (thư mục đã có tệp khác thì hỏi cài vào thư mục con) |
 | **Công cụ** | yt-dlp, ffmpeg: **Cài / cài lại** · **Mô hình nhận dạng giọng nói** (phụ đề tự động – mô hình, ngôn ngữ nói, **Tải mô hình / cài whisper.cpp**) · **Cập nhật yt-dlp** |
-| **Bản quyền & cập nhật** | **Bản quyền Pro**: trạng thái (dùng thử / Pro) · **Kích hoạt Pro…** · **Mua bản quyền** – [Kích hoạt Pro](#kích-hoạt-pro) · **Cập nhật tVideoAuto**: Tự kiểm tra bản mới khi mở app · **Kiểm tra bản mới** · **Dọn dẹp bản cũ** (bản cập nhật cũ & file tạm) |
+| **Bản quyền & cập nhật** | **Bản quyền Pro**: trạng thái (dùng thử / Pro) · **Kích hoạt Pro…** · **Mua bản quyền** – [Kích hoạt Pro](#kích-hoạt-pro) · **Cập nhật tVideoAuto**: Tự kiểm tra bản mới khi mở app · **Kiểm tra bản mới** · **Dọn dẹp bản cũ** (bản cập nhật cũ & file tạm) · **Thư mục cài**: đường dẫn · **Mở thư mục** · **Di chuyển…** (chép cả thư mục cài sang chỗ mới, mở lại app ở đó rồi xoá chỗ cũ; tự sửa lối tắt, khởi động cùng máy, trợ lý AI – việc đang chạy sẽ dừng) |
 
 ### Tự dọn ổ đĩa
 
@@ -715,7 +715,10 @@ tảng báo gọi quá dày (HTTP 429 / captcha) app **tự nghỉ** 1 → 2 →
 
 ## 16. Cập nhật app
 
-- App tự kiểm tra bản mới khi mở (tối đa 1 lần / ngày). Có bản mới → thanh đầu hiện nút **Có bản mới …**; bấm vào là app tải,
+- **Nút phiên bản** (đầu dãy nút bên phải thanh đầu, luôn hiện): **xanh** = đang dùng bản mới nhất (bấm → Giới thiệu, có giờ kiểm tra) ·
+  **cam** = *Có bản X* / *Khởi động lại để cập nhật* (bấm → khung cập nhật) · **đỏ** = *… · đã cũ* (bản mới đã ra ≥ 30 ngày hoặc cách ≥ 2 bản) ·
+  **tối** = chưa kiểm tra (bấm để kiểm tra). Cửa sổ hẹp → chỉ còn biểu tượng + số phiên bản.
+- App tự kiểm tra bản mới khi mở (tối đa 1 lần / ngày). Có bản mới → nút phiên bản chuyển cam **Có bản …**; bấm vào là app tải,
   kiểm tra toàn vẹn (SHA-256), thay file và **tự mở lại**. Hoặc bấm nút **Giới thiệu** (ⓘ) › **Kiểm tra bản mới**, hay *Cài đặt › Bản quyền & cập nhật › Kiểm tra bản mới*.
 - Khung **Có bản mới** hiện mục **Có gì mới** – danh sách thay đổi của bản đó (cũng có trên trang phát hành), rồi chọn **Cập nhật ngay**
   (máy không tự cập nhật được thì **Mở trang tải về**) hoặc **Để sau**; tích **Bỏ qua bản này** để không nhắc lại bản đó.
