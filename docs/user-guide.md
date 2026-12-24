@@ -89,6 +89,12 @@ Paste into the link box (**one link per line**) → click **DOWNLOAD**. The app 
 | TikTok channel page (`tiktok.com/@channel`) | Live now → records it; not live → tells you and suggests watching the channel |
 | Channel / playlist | Use the **Download entire channel / playlist** button next to it – skips videos already downloaded |
 
+**Download many links** – pasting 2 or more links (or the list button next to **DOWNLOAD**, or dragging a `.txt` / `.csv` file onto the window)
+opens a preview box: paste even mixed text (messages, notes – the app picks out the links), **Open .txt / .csv file…**; a table of links
+with platform and status *New* · *Already in the Queue* · *Already downloaded (in History)* (skipped by default, tick to download again);
+duplicate links (same video, different link form) are merged; a counter *Ready · duplicates · in Queue · downloaded*; pick a **Download profile**
+and **Rule** for the whole batch → **DOWNLOAD N VIDEOS**. Videos download in turn per *Settings › Download* (simultaneous downloads, caution level).
+
 The best video and audio are merged into **MP4** automatically. By default **H.264 + AAC** is preferred at the same
 resolution so the file plays on every computer, TV and phone (turn this off in *Settings › Download* if you want AV1 / VP9).
 
@@ -121,6 +127,10 @@ Shows every job that is downloading, recording a live, processing or uploading t
 
 - **View** (button on the tab): *Cards (thumbnail + progress)* – default · *Compact table* · *Detailed table*; tables can show
   the extra columns **Format · Saved to · Added · Finished**.
+- **Sort** (button next to View, or click a column header in table view): *Newest first* (default) · *Oldest first* · *Title A–Z* ·
+  *Largest first* · *Status (running → error → done)* · *Most progress first*; the sorted column shows ▲ / ▼ and the choice is remembered.
+- **Select several items** (Ctrl / Shift + click, Ctrl+A) → a *N selected* bar appears: **Download now · Stop · Download again · Open folder ·
+  Copy link** (one link per line) **· Remove from list · Clear selection** – one click for the whole group.
 - **Filter** with the counting chips: *All · Running · Queued · Error · Stopped · Done*.
 - **Select several** (Ctrl / Shift + click), then Stop / Download again / Remove them together.
 - **Start now:** starts the selected job without waiting for its turn (exceeds the simultaneous-download limit).
@@ -725,7 +735,7 @@ The left column picks a settings group; each group has its own page (long pages 
 | Page | Main options |
 |---|---|
 | **General** | Language, text size · **Start with the computer** (hidden in the tray) · Closing the window = minimize to the system tray · Start minimized · Notify when a channel goes live, has a new video, or a video is uploaded to YouTube |
-| **Download** | Save folder · **Keep at least free (MB)** – below this, no new job starts and running jobs stop safely (default 2048, 0 = off) · **Auto disk cleanup** (see below) · Download options · Move finished videos to the History tab · Videos downloaded at once · Max simultaneous downloads per platform · Delay between requests to the same platform · Prefer H.264 + AAC · Speed limit · Proxy · Clipboard download suggestions ([section 13](#13-clipboard-download-suggestions)) |
+| **Download** | Save folder · **Keep at least free (MB)** – below this, no new job starts and running jobs stop safely (default 2048, 0 = off) · **Auto disk cleanup** (see below) · Download options · Move finished videos to the History tab · Videos downloaded at once · **Caution with platforms**: *Off* (no spacing) · *Balanced* (default: 2 s spacing, max 2 downloads / platform, 10 live checks / minute, waits 3–9 s before recording a live) · *Careful* (5 s, 1 download / platform, 6 checks / minute, waits 5–15 s – when often rate-limited) · *Custom* (set the fields yourself) · Max simultaneous downloads per platform · Delay between requests to the same platform · **Auto-retry on temporary errors** (default 3 times, waiting 1 → 2 → 4… minutes; never when blocked by the platform, private / deleted videos or sign-in required – the error card shows *auto-retry at …*) · Prefer H.264 + AAC · Speed limit · Proxy · Clipboard download suggestions ([section 13](#13-clipboard-download-suggestions)) |
 | **Channel watch & live** | Start channel watching when the app opens · Channel watch schedule · Schedule new-video downloads · **Max live checks (per minute per platform)** (default 10 – channels with their own hours get priority during those hours; all-day channels share the rest, their interval stretches automatically at random times; when the platform rate-limits it stretches more and only shrinks after 30 quiet minutes; 0 = no limit) · Livestreams recorded at once · Random wait before recording a live · **TikTok live stream**: *Sharpest* (default) / *Prefer H.264* |
 | **Sign-in & cookies** | See [section 11](#11-videos-that-need-sign-in-facebook-instagram-private) |
 | **Upload & publish** | Track post-upload views · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – see [section 14](#14-uploading-to-youtube--other-platforms) |
@@ -733,7 +743,7 @@ The left column picks a settings group; each group has its own page (long pages 
 | **AI assistant (MCP)** | PRO – let Claude, VS Code Copilot, Cursor… control tVideoAuto: allow connections · allow actions · allow uploads / posts · config snippets (Copy buttons) · remote MCP – see [section 18](#18-command-line-servers), *AI assistants* |
 | **Linked apps** | tinsoftware desktop apps (tFolderAudit, tNetKit, tCleanKit) find each other on this computer (each app registers itself when opened – no admin rights needed): status (version, path) · **Open** · **Install / reinstall…** (latest version from the official release page, SHA-256 checked – Linux: install the package from the download page) · **Choose path…** (app stored elsewhere) · **Move…** (only when the app is installed – copies it to a new folder, checks every file, deletes the old one, fixes shortcuts) · **About**. Download & install: choose a folder – the app installs **straight into it** (a folder with other files asks to use a subfolder) |
 | **Tools** | yt-dlp, ffmpeg: **Install / reinstall** · **Speech recognition model** (auto subtitles – model, spoken language, **Get model / install whisper.cpp**) · **Update yt-dlp** |
-| **License & updates** | **Pro license**: status (trial / Pro) · **Activate Pro…** · **Buy a license** – [Activate Pro](#activate-pro) · **tVideoAuto updates**: Check for updates on startup · **Check for updates** · **Clean up old versions** (old update files & temp files) · **Install folder**: path · **Open folder** · **Move…** (copies the whole install folder to a new place, reopens the app there and deletes the old folder; fixes shortcuts, start with the computer, AI assistants – running jobs stop) |
+| **License & updates** | **Pro license**: status (trial / Pro) · **Activate Pro…** · **Buy a license** – [Activate Pro](#activate-pro) · **tVideoAuto updates**: Check for updates on startup · **Check for updates** · **Clean up old versions** (old update files & temp files) · **Support › Save diagnostics file…**: a .zip to send to support when something goes wrong (version, disk space, tools, settings, recent errors & logs – no tokens, passwords or cookies; your user name → `<user>`; asks whether to include links & titles of failed videos) · **Install folder**: path · **Open folder** · **Move…** (copies the whole install folder to a new place, reopens the app there and deletes the old folder; fixes shortcuts, start with the computer, AI assistants – running jobs stop) |
 
 ### Auto disk cleanup
 
@@ -820,6 +830,7 @@ tVideoAuto-cli --yt-views                             # measure due 24-hour / 7-
 tVideoAuto-cli --highlights <file> [--count 3] [--sec 45]   # suggest highlights (to cut: --process "highlights=3x45;crop=9:16")
 tVideoAuto-cli --thumb <file> [--text "text"] [--out image.jpg]   # Auto thumbnail: best frame, 1280×720
 tVideoAuto-cli --cleanup [--dry-run]                  # Auto disk cleanup per Settings (--dry-run: list only)
+tVideoAuto-cli --diag [file.zip] [--no-links]         # Diagnostics file for support (no tokens, cookies or passwords)
 tVideoAuto-cli --import channels.csv | --export channels.csv
 tVideoAuto-cli --process "<chain | preset name>" <file> [file…] [--out <folder>] [--dry-run]
 tVideoAuto-cli --find-videos [<folder>] [--csv <file.csv>]   # Library: list videos on this computer (default: scan folders)
@@ -883,6 +894,7 @@ The link is a key – if it leaks, click **New token**. Headless: turn on `mcpRe
 |---|---|
 | One platform suddenly fails for every video | *Settings › Tools › Update yt-dlp* |
 | *Sign-in required* / private / age-restricted / Instagram fails | Use the *In-app browser* or cookies – [section 11](#11-videos-that-need-sign-in-facebook-instagram-private) |
+| *tVideoAuto could not save its data* (previously: *Stream write error*) | The drive holding the data folder (see About › Data stored in) is full or another program locks the file. Previous data is kept; free up space and the app saves again |
 | *Temporarily rate-limited (429)* / captcha | The app backs off and retries. Lower simultaneous downloads, check channels less often (live ≥ 60 seconds) |
 | YouTube asks to *confirm you're not a bot* | Use cookies (sign in), update yt-dlp, check less often |
 | A channel shows *LIVE · storage almost full – not recording* | Free space on the storage drive is below *Keep at least free* (Settings › Download): the app doesn't record live so recordings don't break halfway. Free up space, turn on *Auto disk cleanup* or use **Clean other junk…** (tCleanKit) |
