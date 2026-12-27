@@ -645,7 +645,7 @@ points (skipping the very start / end), plus the 4 most **lively moments** for v
 brightness – then exports a **1280×720** image and sets it as the thumbnail. Vertical / square videos are centered on a blurred copy of
 themselves (no stretching, no black bars).
 
-- **Thumbnail text** (optional): e.g. `{title}` (the posted title) or fixed text. Write `*text*` to give that phrase the **accent color**
+- **Thumbnail text** (optional): e.g. `{title}` (the posted title) or fixed text; every variable of the posted title works – `{channel}`, `{date}`, `{random1}`… (random variables get the same value as that post's title / description), e.g. `*{random1}* {date}`. Write `*text*` to give that phrase the **accent color**
   (an accent phrase starts a new line); the font size shrinks to fit (≤ 3 lines), text is never cut. Empty = no text.
 - **Thumbnail theme** – color set: *Default* · *Live selling* · *Food* · *Gaming / entertainment* · *Vlog / travel* · *News*.
 - **Thumbnail layout**: *Auto* (with text → Big text + frame) · *Full frame, text below* · *Big text + frame* (text column on a color panel,
@@ -661,6 +661,13 @@ themselves (no stretching, no black bars).
 from the text / theme / shape / label you enter → click one → **SAVE THUMBNAIL** = file `<video name>.thumb.jpg` next to the video (it follows
 renames / moves). When posting to YouTube the app uses this chosen picture instead of the auto thumbnail (even if the rule's Auto
 thumbnail is off); *Remove chosen thumbnail* goes back to automatic.
+
+**YouTube Studio's Test & compare** – YouTube tries up to 3 thumbnails on viewers and keeps the one with the best watch time (more accurate
+than any guess; only possible inside Studio – the YouTube API doesn't offer it): in the *Thumbnail…* dialog **Ctrl + click** to mark 3 images
+(green border) → **Save 3 for Test & Compare** → the app saves `A.jpg`, `B.jpg`, `C.jpg` into a `<video name> - Test & Compare` folder next to the
+video and opens it; then YouTube Studio › video › Thumbnail › *Test & compare* → pick the 3 images (you can swap one for a Studio AI suggestion).
+Without marks the app takes the selected image + 2 with a different frame / layout. The video gets a marker (`<video name>.abtest`) so
+*Swap the thumbnail when a video underperforms* doesn't interfere with YouTube's test.
 
 **Thumbnails on other platforms** – the same picture (the chosen one, otherwise auto-made when *Auto thumbnail* is on) is sent when posting:
 
