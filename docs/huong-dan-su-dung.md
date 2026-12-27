@@ -607,7 +607,7 @@ lưới cách đều như cũ.
 đen, trắng xóa, một màu hoặc nhòe bị loại, còn lại chấm theo độ nét, độ tương phản, độ sáng – rồi xuất ảnh **1280×720** đặt làm ảnh bìa.
 Video dọc / vuông được đặt giữa trên nền chính nó làm mờ (không méo, không viền đen).
 
-- **Chữ trên ảnh bìa** (tùy chọn): VD `{title}` (tiêu đề đăng) hoặc chữ cố định. Viết `*chữ*` để tô **màu nhấn** cụm đó (cụm nhấn
+- **Chữ trên ảnh bìa** (tùy chọn): VD `{title}` (tiêu đề đăng) hoặc chữ cố định; dùng được mọi biến như tiêu đề đăng – `{channel}`, `{date}`, `{random1}`… (biến ngẫu nhiên cùng giá trị với tiêu đề / mô tả của lần đăng đó), VD `*{random1}* {date}`. Viết `*chữ*` để tô **màu nhấn** cụm đó (cụm nhấn
   bắt đầu dòng mới); cỡ chữ tự co cho vừa (≤ 3 dòng), không cắt chữ. Để trống = ảnh không chữ.
 - **Chủ đề ảnh bìa** – bộ màu: *Mặc định* · *Bán hàng live* · *Ẩm thực* · *Game / giải trí* · *Vlog / du lịch* · *Tin tức*.
 - **Bố cục ảnh bìa**: *Tự chọn* (có chữ → Chữ lớn + khung hình) · *Toàn khung, chữ dưới* · *Chữ lớn + khung hình* (cột chữ trên nền màu, khung
@@ -623,6 +623,13 @@ Video dọc / vuông được đặt giữa trên nền chính nó làm mờ (kh
 theo chữ / chủ đề / khổ / nhãn đã nhập → bấm chọn một ảnh → **LƯU ẢNH BÌA** = file `<tên video>.thumb.jpg` cạnh video (đi theo khi đổi tên /
 chuyển thư mục). Khi đăng YouTube, app dùng ảnh đã chọn này thay ảnh bìa tự động (cả khi quy tắc không bật Ảnh bìa tự động);
 *Bỏ ảnh bìa đã chọn* để quay lại tự động.
+
+**Test & Compare (Thử nghiệm và so sánh) của YouTube Studio** – YouTube tự thử tối đa 3 ảnh bìa với người xem và giữ ảnh có thời gian xem
+tốt nhất (chính xác hơn mọi cách đoán; chỉ làm được trong Studio – API của YouTube không có): trong hộp *Ảnh bìa…* **Ctrl + bấm** để đánh dấu
+3 ảnh (viền xanh lá) → **Lưu 3 ảnh cho Test & Compare** → app lưu `A.jpg`, `B.jpg`, `C.jpg` vào thư mục `<tên video> - Test & Compare` cạnh video
+và mở thư mục đó; vào YouTube Studio › video › Ảnh bìa › *Thử nghiệm và so sánh* → chọn 3 ảnh (có thể thay một ảnh bằng ảnh AI gợi ý của Studio).
+Không đánh dấu thì app lấy ảnh đang chọn + 2 ảnh khác khung hình / bố cục. Video này được ghi dấu (`<tên video>.abtest`) để
+*Tự đổi ảnh bìa khi video kém* không chen ngang thử nghiệm của YouTube.
 
 **Ảnh bìa ở nền tảng khác** – cùng ảnh (đã chọn tay, không có thì tự tạo khi bật *Ảnh bìa tự động*) được gửi kèm khi đăng:
 
