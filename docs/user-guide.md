@@ -179,6 +179,11 @@ Every video downloaded / recorded / processed: time, platform, channel, size, lo
 - The **File** column says when the file is gone: *Deleted after uploading to YouTube – old path* (rule option *Delete the local file
   after a successful upload*) or *No longer on this computer – old path* (deleted / moved some other way).
 - **Video tools:** sends the selected videos to the *Video tools* tab.
+- **Stats** (toolbar button): videos downloaded / posted, a bar per **platform** (YouTube, TikTok, Facebook, Vimeo, Telegram, Storage…),
+  average YouTube views after 24 hours / 7 days + the 5 most-viewed videos, per channel, the last 8 weeks; choose 7 / 30 / 90 days / all time.
+  **Export CSV…**: one row per video (channel, title, destinations, links, views, YouTube status) – open in Excel / Google Sheets.
+  Other platforms don't expose views through their APIs, so only the number of posted videos is counted for them.
+- **Suggest title & hashtags (AI)…** (right-click): see [AI title & hashtag suggestions](#ai-title--hashtag-suggestions).
 - **Highlight clips…** (right-click): finds the best moments of a long video / live and cuts them into short clips – see [Highlight clips](#highlight-clips).
 - **Views 24h** (column in the table view) and the *Views: … (24 hours) · … (7 days)* line on cards: YouTube views after posting –
   see [Views after posting](#views-after-posting).
@@ -370,7 +375,7 @@ and switch to **Own settings** (top right) – or just change something and the 
 | Step | Value | Chain example |
 |---|---|---|
 | Convert to audio | MP3 · M4A · WAV | `audio=mp3` |
-| Crop frame | aspect ratio (centred) or area `widthxheight+x+y` | `crop=9:16` · `crop=640x360+10+20` |
+| Crop frame | aspect ratio (centred), aspect ratio + keep speaker in frame, or area `widthxheight+x+y` | `crop=9:16` · `crop=9:16@auto` · `crop=640x360+10+20` |
 | Resize (scale up / down) | short side or `widthxheight` | `scale=1080` · `scale=1920x1080` |
 | Rotate | 90 · 180 · 270 | `rotate=90` |
 | Flip | horizontal · vertical · both | `flip=h` · `flip=v` · `flip=hv` |
@@ -380,7 +385,8 @@ and switch to **Own settings** (top right) – or just change something and the 
 | Split into parts | N minutes or N equal parts | `split=10` · `split=3x` |
 | Merge files | – (≥ 2 files, runs first) | `join` |
 | Encoding quality | fast · normal · high | `quality=high` |
-| Auto subtitles | .srt file · burned in | `subs=srt` · `subs=burn` |
+| Auto subtitles | .srt file · burned in · word by word | `subs=srt` · `subs=burn` · `subs=karaoke` |
+| Channel branding | logo · intro · name bar · outro (letters `l i n o`) | `brand` · `brand=lo` |
 | Highlight clips | clips × seconds | `highlights=3x45` |
 
 Video / audio steps are combined into **a single re-encode** – quality is not lost several times. Trimming / splitting alone
@@ -421,6 +427,29 @@ video is never sent anywhere; no internet needed once the model is downloaded), 
    **burned in** → text drawn into the picture (good for Reels / TikTok), the .srt file is kept too.
 
 A 10-minute video takes roughly 1–3 minutes with *small* (depends on the computer).
+
+**Word by word (Shorts style)** (`subs=karaoke`): 3–4 words per line, centred near the bottom; the word being spoken turns yellow
+exactly when it is said (like popular short-video captions), large Chakra Petch type with a thick outline – readable on a phone even
+with the sound off. The `.srt` file is kept too.
+
+### Keep the speaker in frame (vertical 9:16)
+
+In the *Format* step, the **Vertical 9:16** and **Square 1:1** frames have a **Keep the speaker in frame** box (`crop=9:16@auto`). Instead
+of always cropping the centre, the app scans the video (4 frames / second, small images) to find where the motion is – the speaker, a hand
+holding a product – and **pans the crop smoothly** to follow it (it ignores small movements and jumps right away at scene cuts). It runs
+entirely on your computer with ffmpeg; the video is not sent anywhere. Best for landscape videos of one person talking / live-selling streams;
+for scenes with several people moving, choose the area yourself with *Crop frame*.
+
+### Channel branding (logo, intro / outro, name bar)
+
+Click the gear button next to **Channel branding** in the *Format* step (or add the `brand` step to a rule's processing chain) to set it up once:
+
+- **Corner logo** – a PNG file (transparent background), one of 4 corners, width as % of the frame; drawn at 85% opacity so it doesn't hide
+  the content. For vertical videos use a top corner – TikTok / Shorts buttons often cover the bottom.
+- **Intro / outro video** – a short 1–3 second clip; a different aspect ratio or size is fitted to the video automatically.
+- **Name bar** – e.g. `@yourchannel`, shown (fading in / out) for the first few seconds at the top (vertical) or bottom (landscape).
+
+Empty parts are skipped. `brand=lo` adds only the logo + outro (`l` logo · `i` intro · `n` name bar · `o` outro).
 
 ### Highlight clips
 
@@ -655,6 +684,7 @@ themselves (no stretching, no black bars).
   (an accent phrase starts a new line); the font size shrinks to fit (≤ 3 lines), text is never cut. Empty = no text.
   **Line breaks with `>`**: `Daily>Recipes>Part 1` → 3 lines *Daily* / *Recipes* / *Part 1* exactly as written (up to 5 lines; the app only shrinks the font,
   it doesn't re-wrap); a line with `*…*` gets the accent color.
+  **Emoji** (🐸 🔥 ❤️ ✅ 🇻🇳…) are drawn **in color** in place – Noto emoji images (Google) are downloaded once when needed and reused; with no internet at render time the emoji are left out (no empty boxes).
 - **Thumbnail theme** – color set: *Default* · *Live selling* · *Food* · *Gaming / entertainment* · *Vlog / travel* · *News*.
 - **Thumbnail layout**: *Auto* (with text → Big text + frame) · *Full frame, text below* · *Big text + frame* (text column on a color panel,
   frame on the right – vertical: text on top, frame below) · *Full frame, text on color* · *Color border, text on top*.
@@ -725,7 +755,7 @@ uploading hundreds of MB only to be refused:
 | Instagram Reels | 3 seconds – 15 minutes, ≤ 1 GB, video H.264 / H.265, audio AAC |
 | Facebook Reels · regular video | Reels 3–90 seconds, ≤ 1 GB · video ≤ 4 hours, ≤ 10 GB |
 | Telegram | ≤ 50 MB per file |
-| Dailymotion | ≤ 4 hours, ≤ 4 GB |
+| Dailymotion | standard: ≤ 2 hours, ≤ 4 GB · Premium Creators & Edge: ≤ 64 GB |
 
 It also **notes** (still posts): a landscape video going to a vertical 9:16 destination (TikTok, Reels – add a *Vertical 9:16* step), a video without audio.
 
@@ -747,11 +777,30 @@ running); only video files directly in the folder (not subfolders), once **fully
 
 ### Views after posting
 
-Turn on in *Settings › Upload & publish › Track post-upload views* (on by default): **24 hours** and **7 days** after a YouTube video goes
+Turn on in *Settings › Upload & publish › Track after posting* (on by default): **24 hours** and **7 days** after a YouTube video goes
 public, the app asks YouTube for its view count (1 quota unit for up to 50 videos) → the *Views 24h* column and the *Views* line in History,
 and `get_history` for AI assistants. A missed mark (computer off for over 2 days / 10 days) is skipped.
 The **Random variables** dialog uses these numbers: each value shows *average views (videos)*; poor values (from 3 videos, average below
 half of the variable's overall level) get a **Remove poor values** box – tick it to stop picking that value.
+
+**Status tracking** (same box, now called *Track after posting: views (24 hours, 7 days) + video status*): for 14 days after posting, the app
+alerts you right away (⚠ event + notification) when YouTube **rejects** a video (copyright, duplicate, terms of use…), **fails to process** it
+(unsupported codec, damaged file), takes over 3 hours to process, the video is **removed / switched to Private**, or **blocked in some countries**
+(country codes listed). Each status is reported once; the History card shows the matching error line. Videos no longer on YouTube stop being tracked.
+
+### AI title & hashtag suggestions
+
+Optional, using **your own Anthropic API key** (pay per use – each suggestion costs very little):
+
+1. Create a key at console.anthropic.com › *API Keys* and paste it into *Settings › Upload & publish › Title & hashtag suggestions (AI) ›
+   Anthropic API key* (stored encrypted on this computer, sent only to api.anthropic.com). Choose the **Model**: Opus 5.6 (best writing, default) ·
+   Sonnet 5.6 (cheaper) · Haiku 5.5 (cheapest).
+2. History › right-click a video › **Suggest title & hashtags (AI)…** – the app sends the **original title, channel name and subtitles** (if made
+   with *Auto subtitles*; for long videos only the beginning) – **never the video file**.
+3. The result dialog: 5 titles (pick one and edit freely), a description and hashtags → **USE FOR POSTING**: it becomes that video's fixed post
+   content – the next *Upload / publish* uses exactly this instead of the rule's templates.
+
+AI can be wrong – always review before posting. Command line: `--ai-suggest <file>`.
 
 ### Publish to other platforms (Vimeo, Dailymotion, PeerTube, Telegram, Facebook, Drive…)
 
@@ -761,7 +810,7 @@ the added accounts: select a row → **Edit** (or double-click – passwords / o
 | Platform | What you need |
 |---|---|
 | **Vimeo** | developer.vimeo.com › *Create an app* › *Generate an access token*: choose *Authenticated (you)*, tick the **Upload** + **Edit** scopes → paste the token. Free plans have storage limits; *Unlisted* may need a paid plan. |
-| **Dailymotion** (experimental) | Dailymotion Studio › *Organization settings › API keys* › create a **Private API key** with all *Manage videos* permissions → paste key + secret, channel ID, pick a category. Dailymotion is moving to a new API – report failures to tinsoftware. |
+| **Dailymotion** (experimental) | Dailymotion Studio › *Organization settings › API keys* › create a **Private API key** with all *Manage videos* permissions → paste key + secret, channel ID, pick a category and the **account plan**. Dailymotion is moving to a new API – report failures to tinsoftware. |
 | **PeerTube** | Server address (e.g. `https://peertube.example.org`) + username + password – the password is used once and not stored. |
 | **Telegram channel / group** | Add the bot (from *Settings › Telegram* or your own) to the channel as an **admin allowed to post** → enter `@channelname` or the `-100…` ID. Telegram bots can only send files **up to 50 MB**. |
 | **Facebook Page** | Your own Meta app – see [Facebook Page](#facebook-page-videos--reels) below. |
@@ -769,6 +818,8 @@ the added accounts: select a row → **Edit** (or double-click – passwords / o
 | **TikTok** | Your own TikTok for Developers app – see [TikTok](#tiktok) below. |
 | **Google Drive · OneDrive · Dropbox** | Save folder → **CONNECT** → the browser opens the sign-in page → **Allow** → back to the app. See [Saving to cloud drives](#saving-to-google-drive-onedrive-dropbox-ftp--sftp-rclone). |
 | **FTP · SFTP** | Server (`host:port`), username, password, save folder – e.g. a NAS at home. |
+
+**Dailymotion upload limits** (per rolling 24 hours): *Users & Standard Creators* ≤ **15 videos**, ≤ **10 hours** in total; *Premium Creators & Edge* ≤ **96 videos**. The app counts your uploads – once the limit is reached it **doesn't send** (it would be rejected) and re-posts exactly when there is room again; the Queue card shows an orange **Waiting to re-post** · *Re-posting at …* (not counted as Failed), the video stays on disk. Uploads / limit for each account are shown in Settings › Upload & publish (info column). Posting many videos a day: set the rule's **Posting schedule** (e.g. every 2 hours) to spread them out.
 
 Then *Rules › Edit › Publish to other platforms* → tick the accounts. They share the title, description, tags and visibility with
 YouTube (YouTube doesn't need to be on). With *Delete the local file after upload*, the file is deleted only after publishing
@@ -859,7 +910,7 @@ The left column picks a settings group; each group has its own page (long pages 
 | **Download** | Save folder · **Keep at least free (MB)** – below this, no new job starts and running jobs stop safely (default 2048, 0 = off) · **Auto disk cleanup** (see below) · Download options · Move finished videos to the History tab · Videos downloaded at once · **Caution with platforms**: *Off* (no spacing) · *Balanced* (default: 2 s spacing, max 2 downloads / platform, 10 live checks / minute, waits 3–9 s before recording a live) · *Careful* (5 s, 1 download / platform, 6 checks / minute, waits 5–15 s – when often rate-limited) · *Custom* (set the fields yourself) · Max simultaneous downloads per platform · Delay between requests to the same platform · **Auto-retry on temporary errors** (default 3 times, waiting 1 → 2 → 4… minutes; never when blocked by the platform, private / deleted videos or sign-in required – the error card shows *auto-retry at …*; failed / stopped / skipped jobs older than 7 days leave the Queue on their own – they stay in History, and a watched channel's failed video is not added again) · Prefer H.264 + AAC · Speed limit · Proxy · Clipboard download suggestions ([section 13](#13-clipboard-download-suggestions)) |
 | **Channel watch & live** | Start channel watching when the app opens · Channel watch schedule · Schedule new-video downloads · **Max live checks (per minute per platform)** (default 10 – channels with their own hours get priority during those hours; all-day channels share the rest, their interval stretches automatically at random times; when the platform rate-limits it stretches more and only shrinks after 30 quiet minutes; 0 = no limit) · Livestreams recorded at once · Random wait before recording a live · **TikTok live stream**: *Sharpest* (default) / *Prefer H.264* |
 | **Sign-in & cookies** | See [section 11](#11-videos-that-need-sign-in-facebook-instagram-private) |
-| **Upload & publish** | Track post-upload views · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – see [section 14](#14-uploading-to-youtube--other-platforms) |
+| **Upload & publish** | Track after posting · Hot folder · Title & hashtag suggestions (AI) · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – see [section 14](#14-uploading-to-youtube--other-platforms) |
 | **Telegram** | Sending links from your phone – see [section 12](#12-sending-links-from-your-phone-via-telegram) |
 | **AI assistant (MCP)** | PRO – let Claude, VS Code Copilot, Cursor… control tVideoAuto: allow connections · allow actions · allow uploads / posts · config snippets (Copy buttons) · remote MCP – see [section 18](#18-command-line-servers), *AI assistants* |
 | **Linked apps** | tinsoftware desktop apps (tFolderAudit, tNetKit, tCleanKit) find each other on this computer (each app registers itself when opened – no admin rights needed): status (version, path) · **Open** · **Install / reinstall…** (latest version from the official release page, SHA-256 checked – Linux: install the package from the download page) · **Choose path…** (app stored elsewhere) · **Move…** (only when the app is installed – copies it to a new folder, checks every file, deletes the old one, fixes shortcuts) · **About**. Download & install: choose a folder – the app installs **straight into it** (a folder with other files asks to use a subfolder) · bottom of the page: **Browser – tKit tinsoftware extension** – **CONNECT BROWSERS** / **Disconnect** ([section 13](#13-clipboard-download-suggestions), *Sending links from your browser*) |
@@ -947,7 +998,9 @@ tVideoAuto-cli --watch                                # watch channels & record 
 tVideoAuto-cli --channels | --add-channel <URL|@channel> [--name ..] [--group ..] [--new] [--no-live]
 tVideoAuto-cli --yt-quota                             # today's YouTube quota (Google Cloud connected: Google's real numbers)
 tVideoAuto-cli --upload <file> --rule <name> [--title ".."] [--allow-dup]   # post an existing file with a rule (follows its Posting schedule)
-tVideoAuto-cli --yt-views                             # measure due 24-hour / 7-day views + how each random-variable value performs
+tVideoAuto-cli --yt-views                             # measure due 24-hour / 7-day views + video status + how each random-variable value performs
+tVideoAuto-cli --stats [--days 30] [--csv stats.csv]  # cross-platform stats (0 = all time); --csv one row per video
+tVideoAuto-cli --ai-suggest <file> [--title ".."] [--target "YouTube Shorts"]   # suggest 5 titles, a description, hashtags (Anthropic API key in Settings)
 tVideoAuto-cli --highlights <file> [--count 3] [--sec 45]   # suggest highlights (to cut: --process "highlights=3x45;crop=9:16")
 tVideoAuto-cli --preflight <file> [--loudness]                # pre-upload check: each destination's rules (+ LUFS loudness); exit 1 = refused somewhere
 tVideoAuto-cli --thumb <file> [--text "text"] [--theme 0-5] [--layout 0-3] [--shape auto|16x9|9x16|1x1] [--badge LIVE] [--variants 8] [--out …]   # Thumbnail: best frame, several layouts
