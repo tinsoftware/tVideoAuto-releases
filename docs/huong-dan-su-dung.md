@@ -169,6 +169,11 @@ Danh sách mọi video đã tải / ghi / xử lý: thời gian, nền tảng, k
 - Cột **File** ghi rõ khi file không còn: *Đã xóa sau khi tải lên YouTube – đường dẫn cũ* (quy tắc bật *Xóa file trên máy sau khi tải lên thành công*)
   hoặc *Không còn trên máy – đường dẫn cũ* (file bị xóa / chuyển đi bằng cách khác).
 - **Xử lý video:** gửi các video đang chọn sang thẻ *Xử lý video*.
+- **Thống kê** (nút trên thanh): số video đã tải / đã đăng, cột **theo nền tảng** (YouTube, TikTok, Facebook, Vimeo, Telegram, Lưu trữ…),
+  lượt xem YouTube trung bình 24 giờ / 7 ngày + 5 video nhiều lượt xem nhất, theo kênh, 8 tuần gần nhất; chọn 7 / 30 / 90 ngày / mọi thời gian.
+  **Xuất CSV…**: mỗi video một dòng (kênh, tiêu đề, nơi đã đăng, link, lượt xem, tình trạng YouTube) – mở bằng Excel / Google Sheets.
+  Nền tảng khác chưa cho đọc lượt xem qua API nên chỉ đếm số video đã đăng.
+- **Gợi ý tiêu đề & hashtag (AI)…** (chuột phải): xem [Gợi ý tiêu đề & hashtag bằng AI](#gợi-ý-tiêu-đề--hashtag-bằng-ai).
 - **Cắt clip nổi bật…** (chuột phải): tự tìm đoạn hay của video / live dài để cắt thành clip ngắn – xem [Cắt clip nổi bật](#cắt-clip-nổi-bật).
 - **Lượt xem 24h** (cột ở kiểu xem bảng) và dòng *Lượt xem: … (24 giờ) · … (7 ngày)* trên thẻ: số lượt xem YouTube sau khi đăng –
   xem [Lượt xem sau khi đăng](#lượt-xem-sau-khi-đăng).
@@ -351,7 +356,7 @@ của video đang chọn làm cài đặt chung và đưa mọi video khác về
 | Bước | Giá trị | Ví dụ chuỗi |
 |---|---|---|
 | Chuyển thành âm thanh | MP3 · M4A · WAV | `audio=mp3` |
-| Cắt khung hình (crop) | tỉ lệ (lấy giữa) hoặc vùng `rộngxcao+x+y` | `crop=9:16` · `crop=640x360+10+20` |
+| Cắt khung hình (crop) | tỉ lệ (lấy giữa), tỉ lệ + tự giữ người nói, hoặc vùng `rộngxcao+x+y` | `crop=9:16` · `crop=9:16@auto` · `crop=640x360+10+20` |
 | Đổi độ phân giải | cạnh ngắn hoặc `rộngxcao` | `scale=1080` · `scale=1920x1080` |
 | Xoay | 90 · 180 · 270 | `rotate=90` |
 | Lật | ngang · dọc · cả hai | `flip=h` · `flip=v` · `flip=hv` |
@@ -361,7 +366,8 @@ của video đang chọn làm cài đặt chung và đưa mọi video khác về
 | Chia thành từng phần | N phút hoặc N phần đều nhau | `split=10` · `split=3x` |
 | Nối file | – (≥ 2 file, chạy trước tiên) | `join` |
 | Chất lượng nén | nhanh · thường · cao | `quality=high` |
-| Phụ đề tự động | file .srt · in vào hình | `subs=srt` · `subs=burn` |
+| Phụ đề tự động | file .srt · in vào hình · chạy theo từng chữ | `subs=srt` · `subs=burn` · `subs=karaoke` |
+| Nhận diện kênh | logo · mở đầu · thanh tên · kết thúc (chữ cái `l i n o`) | `brand` · `brand=lo` |
 | Cắt clip nổi bật | số clip × số giây | `highlights=3x45` |
 
 Các bước hình / tiếng được gộp **một lần nén** – không giảm chất lượng nhiều lần. Chỉ cắt đoạn / chia phần thì không nén lại
@@ -401,6 +407,27 @@ video đi đâu, không cần mạng sau khi tải mô hình), sau các bước 
    **in vào hình** → chữ in thẳng vào video (hợp Reels / TikTok), vẫn giữ file .srt.
 
 Video dài 10 phút mất khoảng 1–3 phút với *small* (tuỳ máy).
+
+**Chạy theo từng chữ (kiểu Shorts)** (`subs=karaoke`): mỗi dòng 3–4 chữ giữa phía dưới khung, chữ đang được nói đổi sang màu vàng
+đúng lúc nói (như phụ đề video ngắn phổ biến), phông Chakra Petch to, viền đậm – đọc được trên điện thoại cả khi tắt tiếng. Vẫn giữ file `.srt`.
+
+### Tự giữ người nói giữa khung (dọc 9:16)
+
+Ở bước *Định dạng*, khung **Dọc 9:16** hoặc **Vuông 1:1** có ô **Tự giữ người nói giữa khung** (`crop=9:16@auto`). Thay vì luôn cắt giữa,
+app xem trước video (4 khung / giây, ảnh nhỏ) để biết chỗ nào đang có chuyển động – người nói, tay cầm sản phẩm – rồi cho khung cắt **lia mượt**
+theo chỗ đó (không giật theo từng cử động nhỏ, gặp chuyển cảnh thì nhảy ngay). Chạy hoàn toàn trên máy bằng ffmpeg, không gửi video đi đâu.
+Hợp nhất với video quay ngang một người nói / livestream bán hàng; cảnh nhiều người cùng cử động thì nên chọn tay bằng *Cắt khung hình*.
+
+### Nhận diện kênh (logo, mở đầu / kết thúc, thanh tên)
+
+Bấm nút bánh răng cạnh ô **Nhận diện kênh** ở bước *Định dạng* (hoặc thêm bước `brand` vào chuỗi xử lý của quy tắc) để thiết lập một lần:
+
+- **Logo góc** – file PNG (nền trong suốt), vị trí 4 góc, bề rộng theo % khung; mờ nhẹ 85% để không che nội dung.
+  Video dọc nên đặt góc trên – góc dưới hay bị nút của TikTok / Shorts che.
+- **Video mở đầu / kết thúc** – đoạn ngắn 1–3 giây; khác khung / kích thước vẫn được tự đưa về đúng khung video.
+- **Thanh tên** – VD `@kenhcuaban`, hiện vài giây đầu (hiện / ẩn dần) ở góc trên (video dọc) hoặc góc dưới (video ngang).
+
+Phần nào để trống thì bỏ qua. `brand=lo` chỉ gắn logo + kết thúc (`l` logo · `i` mở đầu · `n` thanh tên · `o` kết thúc).
 
 ### Cắt clip nổi bật
 
@@ -617,6 +644,7 @@ Video dọc / vuông được đặt giữa trên nền chính nó làm mờ (kh
   bắt đầu dòng mới); cỡ chữ tự co cho vừa (≤ 3 dòng), không cắt chữ. Để trống = ảnh không chữ.
   **Tự xuống hàng bằng dấu `>`**: `Món ngon>Mỗi ngày>Tập 1` → 3 dòng *Món ngon* / *Mỗi ngày* / *Tập 1* đúng như viết (tối đa 5 dòng, app chỉ co cỡ chữ,
   không tự ngắt khác đi); dòng có `*…*` tô màu nhấn cả dòng.
+  **Emoji** (🐸 🔥 ❤️ ✅ 🇻🇳…) hiện **có màu** đúng chỗ trong chữ – hình emoji Noto (Google) tải một lần khi cần rồi dùng lại; máy không có mạng lúc tạo ảnh thì emoji được bỏ đi (không hiện ô vuông).
 - **Chủ đề ảnh bìa** – bộ màu: *Mặc định* · *Bán hàng live* · *Ẩm thực* · *Game / giải trí* · *Vlog / du lịch* · *Tin tức*.
 - **Bố cục ảnh bìa**: *Tự chọn* (có chữ → Chữ lớn + khung hình) · *Toàn khung, chữ dưới* · *Chữ lớn + khung hình* (cột chữ trên nền màu, khung
   hình bên phải – ảnh dọc: chữ trên, khung hình dưới) · *Khung đầy, chữ nền màu* · *Viền màu, chữ trên*.
@@ -684,7 +712,7 @@ từ chối thì **bỏ qua nơi đó** và báo ⚠ lý do (file giữ nguyên,
 | Instagram Reels | 3 giây – 15 phút, ≤ 1 GB, hình H.264 / H.265, tiếng AAC |
 | Facebook Reels · video thường | Reels 3–90 giây, ≤ 1 GB · video ≤ 4 giờ, ≤ 10 GB |
 | Telegram | ≤ 50 MB / file |
-| Dailymotion | ≤ 4 giờ, ≤ 4 GB |
+| Dailymotion | gói thường: ≤ 2 giờ, ≤ 4 GB · Premium Creators & Edge: ≤ 64 GB |
 
 Ngoài ra **nhắc** (vẫn đăng): video ngang đăng nơi dọc 9:16 (TikTok, Reels – thêm bước *Dọc 9:16*), video không có tiếng.
 
@@ -704,11 +732,29 @@ video nằm ngay trong thư mục (không vào thư mục con) khi đã **chép 
 
 ### Lượt xem sau khi đăng
 
-Bật ở *Cài đặt › Tải lên & đăng › Theo dõi lượt xem sau khi đăng* (mặc định bật): **24 giờ** và **7 ngày** sau khi video YouTube công khai,
+Bật ở *Cài đặt › Tải lên & đăng › Theo dõi sau khi đăng* (mặc định bật): **24 giờ** và **7 ngày** sau khi video YouTube công khai,
 app hỏi YouTube số lượt xem (tốn 1 đơn vị hạn mức cho tối đa 50 video) → cột *Lượt xem 24h* và dòng *Lượt xem* ở Lịch sử, `get_history`
 của Trợ lý AI. Lỡ mốc (máy tắt quá 2 ngày / 10 ngày) thì bỏ qua mốc đó.
 Hộp **Biến ngẫu nhiên** dùng số này: mỗi giá trị hiện *lượt xem trung bình (số video)*; giá trị kém (từ 3 video, trung bình dưới một nửa
 mức chung) có ô **Bỏ giá trị kém** – tích để không bốc giá trị đó nữa.
+
+**Theo dõi tình trạng** (cùng ô, đổi tên *Theo dõi sau khi đăng: lượt xem + tình trạng video*): trong 14 ngày sau khi đăng, app báo ngay
+(sự kiện ⚠ + thông báo) khi YouTube **từ chối** video (bản quyền, trùng, vi phạm điều khoản…), **xử lý lỗi** (mã hình không hỗ trợ, file hỏng),
+xử lý quá 3 giờ, video **bị gỡ / bị chuyển Riêng tư**, hoặc **bị chặn ở một số nước** (ghi mã nước). Mỗi tình trạng chỉ báo một lần;
+thẻ Lịch sử hiện dòng lỗi tương ứng. Video không còn trên YouTube thì thôi theo dõi.
+
+### Gợi ý tiêu đề & hashtag bằng AI
+
+Tuỳ chọn, dùng **khoá API Anthropic của chính bạn** (trả phí theo lượt dùng – mỗi lần gợi ý tốn rất ít):
+
+1. Tạo khoá ở console.anthropic.com › *API Keys*, dán vào *Cài đặt › Tải lên & đăng › Gợi ý tiêu đề & hashtag (AI) › Khoá API Anthropic*
+   (lưu mã hoá trên máy, chỉ gửi tới api.anthropic.com). Chọn **Mô hình**: Opus 5.6 (viết hay nhất, mặc định) · Sonnet 5.6 (rẻ hơn) · Haiku 5.5 (rẻ nhất).
+2. Lịch sử › chuột phải một video › **Gợi ý tiêu đề & hashtag (AI)…** – app gửi **tiêu đề gốc, tên kênh và phụ đề** (nếu đã tạo bằng
+   *Phụ đề tự động*; video dài chỉ gửi phần đầu) – **không gửi file video**.
+3. Hộp kết quả: 5 tiêu đề (chọn một rồi sửa tuỳ ý), mô tả, hashtag → **DÙNG CHO LẦN ĐĂNG**: thành nội dung đăng đã chốt của video đó
+   – lần *Tải lên / đăng* tiếp theo dùng đúng bản này thay cho mẫu của quy tắc.
+
+AI có thể sai – luôn đọc lại trước khi đăng. Dòng lệnh: `--ai-suggest <file>`.
 
 ### Đăng lên nền tảng khác (Vimeo, Dailymotion, PeerTube, Telegram, Facebook, Drive…)
 
@@ -718,7 +764,7 @@ tài khoản đã thêm: chọn một dòng → **Sửa** (bấm đúp cũng đ�
 | Nền tảng | Cần chuẩn bị |
 |---|---|
 | **Vimeo** | developer.vimeo.com › *Create an app* › *Generate an access token*: chọn *Authenticated (you)*, tích quyền **Upload** + **Edit** → dán token. Gói miễn phí giới hạn dung lượng; *Không công khai* có thể cần gói trả phí. |
-| **Dailymotion** (thử nghiệm) | Dailymotion Studio › *Organization settings › API keys* › tạo **Private API key**, bật hết quyền *Manage videos* → dán khóa + bí mật, ID kênh, chọn danh mục. Dailymotion đang chuyển sang API mới – đăng lỗi hãy báo tinsoftware. |
+| **Dailymotion** (thử nghiệm) | Dailymotion Studio › *Organization settings › API keys* › tạo **Private API key**, bật hết quyền *Manage videos* → dán khóa + bí mật, ID kênh, chọn danh mục và **gói tài khoản**. Dailymotion đang chuyển sang API mới – đăng lỗi hãy báo tinsoftware. |
 | **PeerTube** | Địa chỉ máy chủ (VD `https://peertube.example.org`) + tên đăng nhập + mật khẩu – mật khẩu chỉ dùng một lần, app không lưu. |
 | **Kênh / nhóm Telegram** | Thêm bot (ở *Cài đặt › Telegram* hoặc bot riêng) vào kênh làm **quản trị viên có quyền đăng bài** → điền `@tenkenh` hoặc ID `-100…`. Telegram chỉ cho bot gửi file **tối đa 50 MB**. |
 | **Facebook Page** | Meta app của riêng bạn – xem [Facebook Page](#facebook-page-video--reels) bên dưới. |
@@ -726,6 +772,8 @@ tài khoản đã thêm: chọn một dòng → **Sửa** (bấm đúp cũng đ�
 | **TikTok** | App TikTok for Developers của riêng bạn – xem [TikTok](#tiktok) bên dưới. |
 | **Google Drive · OneDrive · Dropbox** | Thư mục lưu → **KẾT NỐI** → trình duyệt mở trang đăng nhập → **Cho phép** → quay lại app. Xem [Lưu lên ổ mạng](#lưu-lên-google-drive-onedrive-dropbox-ftp--sftp-rclone). |
 | **FTP · SFTP** | Máy chủ (`máy:cổng`), tên đăng nhập, mật khẩu, thư mục lưu – VD ổ NAS trong nhà. |
+
+**Giới hạn đăng của Dailymotion** (mỗi 24 giờ, tính lùi từ lúc này): gói *Users & Standard Creators* ≤ **15 video**, tổng ≤ **10 giờ**; *Premium Creators & Edge* ≤ **96 video**. App tự đếm lượt đã đăng – đủ rồi thì **không gửi** (gửi sẽ bị từ chối) mà hẹn đăng lại đúng lúc có chỗ; thẻ Hàng đợi hiện màu cam **Chờ đăng lại** · *Tự đăng lại lúc …* (không tính vào Lỗi), video giữ trên máy. Số đã đăng / giới hạn của từng tài khoản xem ở Cài đặt › Tải lên & đăng (cột thông tin). Đăng nhiều video mỗi ngày: đặt **Lịch đăng** của quy tắc (VD mỗi 2 giờ) để rải đều.
 
 Rồi *Quy tắc › Sửa › Đăng lên nền tảng khác* → tích các tài khoản. Dùng chung tiêu đề, mô tả, thẻ, chế độ hiển thị với YouTube
 (không cần bật YouTube). Có *Xóa file sau khi tải lên* thì chỉ xóa khi đăng xong **ở mọi nơi**. Đăng lỗi ở một nơi → bấm *Tải lại*
@@ -811,7 +859,7 @@ Cột trái chọn nhóm cài đặt, mỗi nhóm một trang riêng (dài thì 
 | **Tải xuống** | Thư mục lưu video · **Giữ trống tối thiểu (MB)** – ổ còn dưới mức này thì không bắt đầu việc mới, dừng an toàn việc đang chạy (mặc định 2048, 0 = tắt) · **Tự dọn ổ đĩa** (xem dưới) · Tùy chọn tải · Video tải xong tự chuyển sang Lịch sử · Số video tải cùng lúc · **Mức thận trọng với nền tảng**: *Tắt* (không giãn cách) · *Cân bằng* (mặc định: giãn 2 giây, tối đa 2 tải / nền tảng, 10 lượt kiểm tra live / phút, chờ 3–9 giây trước khi ghi live) · *Cẩn thận* (5 giây, 1 tải / nền tảng, 6 lượt / phút, chờ 5–15 giây – khi hay bị giới hạn) · *Tuỳ chỉnh* (tự đặt các ô) · Tối đa tải cùng lúc trên một nền tảng · Giãn cách giữa các lần hỏi cùng nền tảng · **Tự thử lại khi lỗi tạm thời** (mặc định 3 lần, chờ 1 → 2 → 4… phút; không thử lại khi nền tảng chặn, video riêng tư / đã xoá, cần đăng nhập – thẻ lỗi ghi *tự thử lại lúc …*; việc lỗi / đã dừng / bỏ qua để quá 7 ngày tự rời Hàng đợi – vẫn còn ở Lịch sử, video lỗi của kênh theo dõi không bị tự thêm lại) · Ưu tiên H.264 + AAC · Giới hạn tốc độ · Proxy · Gợi ý tải từ bảng tạm ([mục 13](#13-gợi-ý-tải-từ-bảng-tạm)) |
 | **Theo dõi kênh & live** | Bật theo dõi kênh khi mở app · Lịch theo dõi kênh · Lập lịch tải video mới · **Kiểm tra live tối đa (lượt / phút mỗi nền tảng)** (mặc định 10 – kênh có khung giờ riêng được ưu tiên trong khung đó; kênh cả ngày chia phần còn lại, chu kỳ tự giãn và rải ngẫu nhiên; nền tảng báo giới hạn thì giãn thêm, 30 phút yên ổn mới rút lại; 0 = không giới hạn) · Số livestream ghi cùng lúc · Chờ ngẫu nhiên trước khi ghi live · **Luồng live TikTok**: *Nét nhất* (mặc định) / *Ưu tiên H.264* |
 | **Đăng nhập & cookies** | Xem [mục 11](#11-video-cần-đăng-nhập-facebook-instagram-riêng-tư) |
-| **Tải lên & đăng** | Theo dõi lượt xem sau khi đăng · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – xem [mục 14](#14-tải-lên-youtube--nền-tảng-khác) |
+| **Tải lên & đăng** | Theo dõi sau khi đăng · Thư mục nóng · Gợi ý tiêu đề & hashtag (AI) · YouTube, Vimeo / Dailymotion / PeerTube / Telegram / Facebook Page / Instagram Reels / TikTok, Google Drive / OneDrive / Dropbox / FTP / SFTP – xem [mục 14](#14-tải-lên-youtube--nền-tảng-khác) |
 | **Telegram** | Gửi link từ điện thoại – xem [mục 12](#12-gửi-link-từ-điện-thoại-qua-telegram) |
 | **Trợ lý AI (MCP)** | PRO – cho Claude, VS Code Copilot, Cursor… điều khiển tVideoAuto: cho phép kết nối · cho thao tác · cho tải lên / đăng · đoạn cấu hình (nút Sao chép) · MCP từ xa – xem [mục 18](#18-bản-dòng-lệnh-máy-chủ), phần *Trợ lý AI* |
 | **Ứng dụng liên kết** | Các app máy tính tinsoftware (tFolderAudit, tNetKit, tCleanKit) tự tìm thấy nhau trên máy (mỗi app tự ghi danh khi mở – không cần quyền quản trị): trạng thái (phiên bản, đường dẫn) · **Mở** · **Cài / cài lại…** (tải bản mới nhất từ trang phát hành chính thức, kiểm tra SHA-256 – Linux: cài gói ở trang tải) · **Chọn đường dẫn…** (app đặt ở chỗ khác) · **Di chuyển…** (chỉ hiện khi app đã có – chép sang thư mục mới, kiểm tra đủ tệp rồi xoá chỗ cũ, sửa lối tắt) · **Giới thiệu**. Tải & cài: chọn thư mục – cài **thẳng vào thư mục đó** (thư mục đã có tệp khác thì hỏi cài vào thư mục con) · cuối trang: **Trình duyệt – extension tKit tinsoftware** – **KẾT NỐI TRÌNH DUYỆT** / **Gỡ kết nối** ([mục 13](#13-gợi-ý-tải-từ-bảng-tạm), phần *Gửi link từ trình duyệt*) |
@@ -893,7 +941,9 @@ tVideoAuto-cli --watch                                # theo dõi kênh & tự g
 tVideoAuto-cli --channels | --add-channel <URL|@kênh> [--name ..] [--group ..] [--new] [--no-live]
 tVideoAuto-cli --yt-quota                             # hạn mức YouTube hôm nay (đã kết nối Google Cloud: số thật của Google)
 tVideoAuto-cli --upload <file> --rule <tên> [--title ".."] [--allow-dup]   # đăng file có sẵn theo quy tắc (theo Lịch đăng nếu có)
-tVideoAuto-cli --yt-views                             # đo lượt xem 24 giờ / 7 ngày tới hạn + hiệu quả từng giá trị biến ngẫu nhiên
+tVideoAuto-cli --yt-views                             # đo lượt xem 24 giờ / 7 ngày tới hạn + tình trạng video + hiệu quả từng giá trị biến ngẫu nhiên
+tVideoAuto-cli --stats [--days 30] [--csv thong-ke.csv]   # thống kê chung mọi nền tảng (0 = mọi thời gian); --csv mỗi video một dòng
+tVideoAuto-cli --ai-suggest <file> [--title ".."] [--target "YouTube Shorts"]   # gợi ý 5 tiêu đề, mô tả, hashtag (khoá API Anthropic ở Cài đặt)
 tVideoAuto-cli --highlights <file> [--count 3] [--sec 45]   # gợi ý đoạn nổi bật (cắt: --process "highlights=3x45;crop=9:16")
 tVideoAuto-cli --preflight <file> [--loudness]                # kiểm tra trước khi đăng: luật từng nơi đăng (+ độ to LUFS); mã 1 = có nơi từ chối
 tVideoAuto-cli --thumb <file> [--text "chữ"] [--theme 0-5] [--layout 0-3] [--shape auto|16x9|9x16|1x1] [--badge LIVE] [--variants 8] [--out …]   # Ảnh bìa: khung hình đẹp nhất, nhiều bố cục
