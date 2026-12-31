@@ -50,7 +50,7 @@ Trang sản phẩm: https://tinsoftware.net/app/tvideoauto · Hỗ trợ: tinsof
 **Bản portable (mang theo USB):** tạo file trống tên `portable.txt` cạnh `tVideoAuto.exe` → mọi dữ liệu (kênh, cài đặt,
 lịch sử, công cụ) nằm trong thư mục `data\` ngay bên cạnh.
 
-**Đổi ngôn ngữ / cỡ chữ:** 2 nút trên thanh đầu (**VI / EN** và nút **Aa**, từ 90 tới 175%). App tự mở lại để áp dụng.
+**Đổi ngôn ngữ / cỡ chữ:** 2 nút trên thanh đầu (**VI / EN** và nút **Aa**, từ 90 tới 175%). Áp dụng ngay, không cần mở lại app – việc đang tải / ghi live / tải lên vẫn chạy tiếp, thẻ và ô đang gõ giữ nguyên.
 
 ## 2. Màn hình chính
 
@@ -656,7 +656,7 @@ Video dọc / vuông được đặt giữa trên nền chính nó làm mờ (kh
 - Tốn **50 đơn vị hạn mức** / video. YouTube chỉ cho đặt ảnh bìa tùy chỉnh khi kênh đã **xác minh số điện thoại**
   (youtube.com/verify) – chưa xác minh thì video vẫn đăng, app báo ⚠ *Ảnh bìa tự động lỗi*.
 
-**Tự chọn ảnh bìa** – *Lịch sử* hoặc *Thư viện › chuột phải › Ảnh bìa…*: app dựng **8 phương án** (3 khung hình đẹp nhất × các bố cục)
+**Tự chọn ảnh bìa** – *Lịch sử* hoặc *Thư viện › chuột phải › Ảnh bìa…*: ngay dưới các ô chữ / chủ đề / khổ / nhãn có **dải xem nhanh 4 bố cục** dùng khung hình của chính video – gõ chữ hay đổi chủ đề là thấy ngay; bấm **Tạo phương án** để app dựng **8 phương án** (3 khung hình đẹp nhất × các bố cục)
 theo chữ / chủ đề / khổ / nhãn đã nhập → bấm chọn một ảnh → **LƯU ẢNH BÌA** = file `<tên video>.thumb.jpg` cạnh video (đi theo khi đổi tên /
 chuyển thư mục). Khi đăng YouTube, app dùng ảnh đã chọn này thay ảnh bìa tự động (cả khi quy tắc không bật Ảnh bìa tự động);
 *Bỏ ảnh bìa đã chọn* để quay lại tự động.
