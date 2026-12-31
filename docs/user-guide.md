@@ -54,8 +54,8 @@ English interface names.
 **Portable mode (USB stick):** create an empty file named `portable.txt` next to `tVideoAuto.exe` → all data (channels,
 settings, history, tools) is kept in the `data\` folder right beside it.
 
-**Language / text size:** the two buttons in the top bar (**VI / EN** and the **Aa** button, from 90 to 175%). The app
-restarts itself to apply the change.
+**Language / text size:** the two buttons in the top bar (**VI / EN** and the **Aa** button, from 90 to 175%). Applies
+instantly, no restart – downloads, live recordings and uploads keep running, and the current tab and anything you typed stay as they are.
 
 ## 2. Main window
 
@@ -696,7 +696,7 @@ themselves (no stretching, no black bars).
 - Uses **50 quota units** per video. YouTube only allows custom thumbnails on **phone-verified** channels (youtube.com/verify) – if not
   verified the video is still posted and the app shows ⚠ *Auto thumbnail failed*.
 
-**Choose a thumbnail** – *History* or *Library › right-click › Thumbnail…*: the app builds **8 options** (the 3 best frames × layouts)
+**Choose a thumbnail** – *History* or *Library › right-click › Thumbnail…*: right below the text / theme / shape / label fields a **quick preview of the 4 layouts** uses a frame from the video itself – type or change the theme and it updates instantly; click **Create options** and the app builds **8 options** (the 3 best frames × layouts)
 from the text / theme / shape / label you enter → click one → **SAVE THUMBNAIL** = file `<video name>.thumb.jpg` next to the video (it follows
 renames / moves). When posting to YouTube the app uses this chosen picture instead of the auto thumbnail (even if the rule's Auto
 thumbnail is off); *Remove chosen thumbnail* goes back to automatic.
